@@ -682,7 +682,6 @@ class RoomManager:
                     "dx": 0.0,
                     "dy": 0.0,
                     "throwQueued": False,
-                    "throwHeld": False,
                     "lastThrowMs": 0,
                 },
                 {
@@ -697,7 +696,6 @@ class RoomManager:
                     "dx": 0.0,
                     "dy": 0.0,
                     "throwQueued": False,
-                    "throwHeld": False,
                     "lastThrowMs": 0,
                 },
             ],
@@ -735,10 +733,8 @@ class RoomManager:
             ay = max(0.0, min(float(ARENA_H), float(aim_y)))
             if math.hypot(ax - sp["x"], ay - sp["y"]) > 1e-3:
                 sp["aimAngle"] = math.atan2(ay - sp["y"], ax - sp["x"])
-        throw = bool(data.get("throw", False))
-        if throw:
+        if data.get("throw"):
             sp["throwQueued"] = True
-        sp["throwHeld"] = throw
 
     @staticmethod
     def _circle_rect_hit(cx: float, cy: float, cr: float, rect: dict[str, Any]) -> bool:
@@ -771,7 +767,7 @@ class RoomManager:
                         sp["y"] = ny
 
                     cooldown = RAPID_COOLDOWN_MS if sp["rapidUntil"] > now_ms else THROW_COOLDOWN_MS
-                    if (sp["throwQueued"] or sp["throwHeld"]) and (now_ms - sp["lastThrowMs"] >= cooldown):
+                    if sp["throwQueued"] and (now_ms - sp["lastThrowMs"] >= cooldown):
                         sp["throwQueued"] = False
                         sp["lastThrowMs"] = now_ms
                         ang = sp["aimAngle"]

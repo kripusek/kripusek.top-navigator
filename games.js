@@ -45,6 +45,7 @@
             c4_drop_hint: 'Kliknij kolumnę, aby wrzucić bombkę',
             mem_locked: '⏳ Chwila, sprawdzam parę...',
             sk_clear: '🧽 Wyczyść',
+            sk_eraser: 'Gumka',
             sk_guess_ph: 'Wpisz hasło lub czat...',
             sk_guess_disabled_drawer: 'Teraz rysujesz!',
             sk_guess_disabled_done: 'Hasło odgadnięte!',
@@ -113,6 +114,7 @@
             c4_drop_hint: 'Click a column to drop your ornament',
             mem_locked: '⏳ Checking pair...',
             sk_clear: '🧽 Clear',
+            sk_eraser: 'Eraser',
             sk_guess_ph: 'Type guess or chat...',
             sk_guess_disabled_drawer: 'You are drawing!',
             sk_guess_disabled_done: 'You guessed it!',
@@ -543,6 +545,7 @@
 
     function exitToLobby() {
         currentRoom = null;
+        clearNotice();
         lastMatchGen = -1;
         stopSnowballLoop();
         stopSketchTimer();
@@ -1098,7 +1101,7 @@
                 btn.type = 'button';
                 btn.className = 'sk-color-btn' + (c === skColor ? ' active' : '');
                 btn.style.background = c;
-                btn.title = c === '#fffdf9' ? 'Eraser' : c;
+                if (c === '#fffdf9') { btn.dataset.eraser = '1'; btn.title = t('sk_eraser'); btn.setAttribute('aria-label', t('sk_eraser')); } else { btn.title = c; }
                 btn.addEventListener('click', () => {
                     skColor = c;
                     skColorsEl.querySelectorAll('.sk-color-btn').forEach(b => b.classList.toggle('active', b === btn));
@@ -1441,6 +1444,12 @@
         updateWsBadge();
         renderGamePicker();
         renderOpenRooms(openRooms);
+        if (skColorsEl) {
+            skColorsEl.querySelectorAll('[data-eraser="1"]').forEach(b => {
+                b.title = t('sk_eraser');
+                b.setAttribute('aria-label', t('sk_eraser'));
+            });
+        }
         if (noticeState.errCode || noticeState.text) {
             setNotice(noticeState);
         }

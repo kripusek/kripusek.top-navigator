@@ -7,6 +7,7 @@ import secrets
 import sqlite3
 import time
 from collections import deque
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
@@ -64,11 +65,16 @@ def clamp_tree_coords(x: float, y: float) -> tuple[float, float]:
     return round(x, 4), round(y, 4)
 
 
-def get_conn() -> sqlite3.Connection:
+@contextmanager
+def get_conn():
     conn = sqlite3.connect(DB_PATH, timeout=5.0)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA busy_timeout=5000")
-    return conn
+    try:
+        conn.execute("PRAGMA busy_timeout=5000")
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 def init_db() -> None:
