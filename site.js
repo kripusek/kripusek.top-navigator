@@ -1,4 +1,4 @@
-// kripusek.top shared script: hit counter + PL/EN switcher
+// kripusek.top shared script: hit counter, theme toggle, PL/EN switcher & snow pad
 (function () {
     // 1. Visitor Hit Counter
     const counterEl = document.getElementById('hit-count');
@@ -33,7 +33,21 @@
         })();
     }
 
-    // 2. PL / EN Language Switcher
+    // 2. Theme Switcher (light / dark)
+    const themeBtn = document.getElementById('theme-toggle');
+    let theme = localStorage.getItem('krip_theme') || 'light';
+    function applyTheme(next) {
+        theme = next;
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('krip_theme', theme);
+        if (themeBtn) themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+    applyTheme(theme);
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+    }
+
+    // 3. PL / EN Language Switcher
     const translations = {
         pl: {
             nav_home: '[start]',
@@ -44,24 +58,28 @@
             nav_gh: '[github ↗]',
             visits_label: 'ODWIEDZINY:',
             home_title: 'nawigator',
-            home_tag: 'warszawa',
-            home_intro: 'Cześć! To jest kripusek.top — moje miejsce w sieci. Cały pomysł i pierwszy napis powstał w śniegu na szkolnym boisku.',
-            snow_caption: 'kripusek.top wydeptane w śniegu na boisku',
+            home_tag: '2026',
+            home_intro: 'Cześć! To jest kripusek.top — moje miejsce w sieci. Cały pomysł i pierwszy napis powstał w śniegu na boisku.',
+            snow_caption: 'kripusek.top wydeptane w śniegu',
             card_hw_desc: 'Krip-pad, ploter z Endera, PCB i elektronika.',
             card_blog_desc: 'Notatki, devlogi i wpisy ze Stardance.',
             card_sw_desc: 'Dzwonek, NaTrasie, WebOS, Odysseus i inne.',
             card_other_desc: 'CS2 autoexec, ściągawka git, prezentacje.',
-            school_title: 'moja szkoła',
+            school_title: 'szkoła',
             school_tag: 'narwik.edu.pl',
-            school_text: 'Chodzę do szkoły na Narwiku (narwik.edu.pl) — to właśnie na tutejszym boisku w śniegu powstało „kripusek.top”. Prowadzimy tu też szkolny Narwik Hack Club.',
+            school_text: 'Link do strony mojej szkoły — narwik.edu.pl. Działa tu też nasz Narwik Hack Club.',
             school_btn: 'narwik.edu.pl ↗',
+            snowpad_title: 'rysuj w śniegu',
+            snowpad_tag: 'mini zabawa',
+            snowpad_hint: 'Kliknij i przeciągnij, żeby coś wydeptać w śniegu.',
+            snowpad_clear: 'wyczyść śnieg',
             logbook_title: 'logbook',
             logbook_tag: 'dziennik zmian',
-            log_1: 'Nowy, przyjemniejszy wygląd strony, zdjęcie z boiska w śniegu, sekcja o narwik.edu.pl i przełącznik PL/EN.',
-            log_2: 'Pierwsza wersja kripusek.top napisana na boisku szkolnym w śniegu + pierwszy wpis na blogu.',
+            log_1: 'Odświeżony wygląd, tryb jasny/ciemny, rysowanie w śniegu i przełącznik PL/EN.',
+            log_2: 'Pierwsza wersja kripusek.top napisana w śniegu + pierwszy wpis na blogu.',
             log_3: 'Zbudowałem Krip-pad (własny hackpad do osu!mania) podczas Hack Club Stardance.',
             gb_title: 'księga gości',
-            gb_tag: 'na moim serwerze srvcs2',
+            gb_tag: 'srvcs2',
             gb_desc: 'Zostaw po sobie ślad w publicznej księdze gości — bez logowania.',
             gb_name_ph: 'twój nick / imię',
             gb_msg_ph: 'napisz coś (max 280 znaków)...',
@@ -108,24 +126,28 @@
             nav_gh: '[github ↗]',
             visits_label: 'VISITS:',
             home_title: 'navigator',
-            home_tag: 'warsaw',
-            home_intro: 'Hi! Welcome to kripusek.top — my corner of the internet. The whole idea started in the snow on my school pitch.',
-            snow_caption: 'kripusek.top stomped in the snow on the school pitch',
+            home_tag: '2026',
+            home_intro: 'Hi! Welcome to kripusek.top — my corner of the internet. The whole idea started in the snow.',
+            snow_caption: 'kripusek.top stomped in the snow',
             card_hw_desc: 'Krip-pad, Ender plotter, PCBs & electronics.',
             card_blog_desc: 'Notes, devlogs & Stardance entries.',
             card_sw_desc: 'Dzwonek, NaTrasie, WebOS, Odysseus & more.',
             card_other_desc: 'CS2 autoexec, git cheatsheet, presentations.',
-            school_title: 'my school',
+            school_title: 'school',
             school_tag: 'narwik.edu.pl',
-            school_text: 'I go to school at Narwik (narwik.edu.pl) — right here on the snowy pitch is where "kripusek.top" was born. We also run Narwik Hack Club here.',
+            school_text: 'Check out my school website — narwik.edu.pl. We also run Narwik Hack Club there.',
             school_btn: 'narwik.edu.pl ↗',
+            snowpad_title: 'draw in the snow',
+            snowpad_tag: 'mini toy',
+            snowpad_hint: 'Click and drag to stomp footprints in the snow.',
+            snowpad_clear: 'reset snow',
             logbook_title: 'logbook',
             logbook_tag: 'ship log',
-            log_1: 'Fresh, eye-friendly redesign, snow pitch photo, narwik.edu.pl section & PL/EN switcher.',
-            log_2: 'First version of kripusek.top written outside in the snow on a school pitch + first blog post.',
+            log_1: 'Fresh look, light/dark mode, snow drawing pad & PL/EN switcher.',
+            log_2: 'First version of kripusek.top written in the snow + first blog post.',
             log_3: 'Built Krip-pad (custom osu!mania hackpad) during Hack Club Stardance.',
             gb_title: 'guestbook',
-            gb_tag: 'hosted on srvcs2',
+            gb_tag: 'srvcs2',
             gb_desc: 'Leave a note in the public guestbook — no login needed.',
             gb_name_ph: 'your name / nick',
             gb_msg_ph: 'write something (max 280 chars)...',
@@ -191,4 +213,41 @@
 
     const savedLang = localStorage.getItem('krip_lang') || 'pl';
     applyLang(savedLang);
+
+    // 4. Mini "Draw in the snow" pixel pad
+    const pad = document.getElementById('snow-pad');
+    if (pad) {
+        const pctx = pad.getContext('2d');
+        const cell = 6;
+        let drawing = false;
+
+        function clearPad() {
+            pctx.fillStyle = '#eef4fa';
+            pctx.fillRect(0, 0, pad.width, pad.height);
+            pctx.fillStyle = '#b6c8dc';
+            pctx.font = 'bold 14px Courier New, monospace';
+            pctx.fillText('KRIPUSEK.TOP', 16, 26);
+        }
+        clearPad();
+
+        function stomp(ev) {
+            const rect = pad.getBoundingClientRect();
+            const scaleX = pad.width / rect.width;
+            const scaleY = pad.height / rect.height;
+            const x = Math.floor(((ev.clientX - rect.left) * scaleX) / cell) * cell;
+            const y = Math.floor(((ev.clientY - rect.top) * scaleY) / cell) * cell;
+            pctx.fillStyle = '#94adc8';
+            pctx.fillRect(x, y, cell, cell);
+            pctx.fillStyle = '#6b85a3';
+            pctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        }
+
+        pad.addEventListener('pointerdown', (e) => { drawing = true; pad.setPointerCapture(e.pointerId); stomp(e); });
+        pad.addEventListener('pointermove', (e) => { if (drawing) stomp(e); });
+        pad.addEventListener('pointerup', () => { drawing = false; });
+        pad.addEventListener('pointercancel', () => { drawing = false; });
+
+        const clearBtn = document.getElementById('snow-pad-clear');
+        if (clearBtn) clearBtn.addEventListener('click', clearPad);
+    }
 })();

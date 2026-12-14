@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
@@ -19,6 +19,7 @@
                     </span>
                     <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
                     <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
+                    <button id="theme-toggle" class="hud-btn" type="button" title="Toggle theme">🌙</button>
                 </div>
             </div>
             <nav class="top-nav">
@@ -34,7 +35,7 @@
         <section class="panel">
             <h2 class="panel-title">
                 <span data-i18n="home_title">nawigator</span>
-                <span class="tag blue" data-i18n="home_tag">warszawa</span>
+                <span class="tag blue" data-i18n="home_tag">2026</span>
             </h2>
             <div class="hero-split">
                 <div>
@@ -77,6 +78,20 @@
                     Chodzę do szkoły na Narwiku (narwik.edu.pl) — to właśnie na tutejszym boisku w śniegu powstało „kripusek.top”. Prowadzimy tu też szkolny Narwik Hack Club.
                 </p>
                 <a class="btn-link" href="https://narwik.edu.pl" target="_blank" rel="noopener" data-i18n="school_btn">narwik.edu.pl ↗</a>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">
+                <span data-i18n="snowpad_title">rysuj w śniegu</span>
+                <span class="tag blue" data-i18n="snowpad_tag">mini zabawa</span>
+            </h2>
+            <div class="snow-pad-wrap">
+                <canvas id="snow-pad" width="520" height="150"></canvas>
+                <div class="snow-pad-controls">
+                    <button id="snow-pad-clear" class="hud-btn" type="button" data-i18n="snowpad_clear">wyczyść śnieg</button>
+                    <span data-i18n="snowpad_hint">Kliknij i przeciągnij, żeby coś wydeptać w śniegu.</span>
+                </div>
             </div>
         </section>
 
@@ -135,7 +150,7 @@
         </footer>
     </div>
 
-    <script src="site.js?v=5"></script>
+    <script src="site.js?v=6"></script>
     <script>
         (function () {
             const API = 'https://guestbook.kripusek.top/api/guestbook';
