@@ -3,17 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>Presentations — kripusek.top</title>
 </head>
 <body>
+    <canvas id="bg-snow" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;"></canvas>
+
     <div class="page">
+        <div class="lights-bar" aria-hidden="true">
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+        </div>
         <header class="site-header">
             <div class="header-top">
-                <a class="logo-box" href="index.html">Kripusek.top</a>
+                <div class="logo-wrap"><a class="logo-box" href="index.html">Kripusek.top</a><span class="xmas-pill" id="xmas-countdown">?? ...</span></div>
                 <div class="hud-meta">
                     <span class="hit-counter"><span data-i18n="visits_label">ODWIEDZINY:</span><span id="hit-count">000000</span></span>
+                    <button id="snow-toggle" class="hud-btn active" type="button" title="Toggle snow">??</button>
+                    <button id="lights-toggle" class="hud-btn active" type="button" title="Toggle lights">??</button>
                     <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
                     <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
                     <button id="theme-toggle" class="hud-btn" type="button" title="Toggle theme">??</button>
@@ -53,6 +63,6 @@
         </footer>
     </div>
 
-    <script src="site.js?v=6"></script>
+    <script src="site.js?v=7"></script>
 </body>
 </html>

@@ -3,20 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
 <body>
+    <canvas id="bg-snow" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;"></canvas>
+
     <div class="page">
+        <div class="lights-bar" aria-hidden="true">
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+        </div>
+
         <header class="site-header">
             <div class="header-top">
-                <a class="logo-box" href="index.html">Kripusek.top</a>
+                <div class="logo-wrap">
+                    <a class="logo-box" href="index.html">Kripusek.top</a>
+                    <span class="xmas-pill" id="xmas-countdown">🎄 ...</span>
+                </div>
                 <div class="hud-meta">
                     <span class="hit-counter" title="Total visits to kripusek.top">
                         <span data-i18n="visits_label">ODWIEDZINY:</span>
                         <span id="hit-count">000000</span>
                     </span>
+                    <button id="snow-toggle" class="hud-btn active" type="button" title="Toggle snow">❄️</button>
+                    <button id="lights-toggle" class="hud-btn active" type="button" title="Toggle lights">🎄</button>
+                    <button id="jingle-btn" class="hud-btn" type="button" title="Play 8-bit Jingle Bells">🔔</button>
                     <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
                     <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
                     <button id="theme-toggle" class="hud-btn" type="button" title="Toggle theme">🌙</button>
@@ -35,12 +50,12 @@
         <section class="panel">
             <h2 class="panel-title">
                 <span data-i18n="home_title">nawigator</span>
-                <span class="tag blue" data-i18n="home_tag">2026</span>
+                <span class="tag xmas" data-i18n="home_tag">edycja zimowa 2026</span>
             </h2>
             <div class="hero-split">
                 <div>
                     <p style="margin-top:0;" data-i18n="home_intro">
-                        Cześć! To jest kripusek.top — moje miejsce w sieci. Cały pomysł i pierwszy napis powstał w śniegu na szkolnym boisku.
+                        Cześć! To jest kripusek.top — moje miejsce w sieci. Cały pomysł i pierwszy napis powstał w śniegu na boisku.
                     </p>
                     <div class="nav-cards">
                         <a class="nav-btn" href="hardware.html">
@@ -56,26 +71,26 @@
                             <p data-i18n="card_sw_desc">Dzwonek, NaTrasie, WebOS, Odysseus i inne.</p>
                         </a>
                         <a class="nav-btn alt" href="other.html">
-                            <h3>Other</h3>
+                            <h3 data-i18n="card_other_title">Inne</h3>
                             <p data-i18n="card_other_desc">CS2 autoexec, ściągawka git, prezentacje.</p>
                         </a>
                     </div>
                 </div>
-                <figure class="snow-photo-wrap" style="margin:0;">
-                    <img src="images/snow-pitch.jpg" alt="kripusek.top written in snow on school pitch">
-                    <figcaption class="snow-caption" data-i18n="snow_caption">kripusek.top wydeptane w śniegu na boisku</figcaption>
+                <figure class="snow-photo-wrap" id="snow-photo-trigger" style="margin:0;">
+                    <img src="images/snow-pitch.jpg" alt="kripusek.top written in snow">
+                    <figcaption class="snow-caption" data-i18n="snow_caption">kliknij, żeby powiększyć zdjęcie</figcaption>
                 </figure>
             </div>
         </section>
 
         <section class="panel">
             <h2 class="panel-title">
-                <span data-i18n="school_title">moja szkoła</span>
+                <span data-i18n="school_title">szkoła</span>
                 <span class="tag green" data-i18n="school_tag">narwik.edu.pl</span>
             </h2>
             <div class="school-box">
                 <p style="margin:0; max-width:640px;" data-i18n="school_text">
-                    Chodzę do szkoły na Narwiku (narwik.edu.pl) — to właśnie na tutejszym boisku w śniegu powstało „kripusek.top”. Prowadzimy tu też szkolny Narwik Hack Club.
+                    Link do strony mojej szkoły — narwik.edu.pl. Działa tu też nasz Narwik Hack Club.
                 </p>
                 <a class="btn-link" href="https://narwik.edu.pl" target="_blank" rel="noopener" data-i18n="school_btn">narwik.edu.pl ↗</a>
             </div>
@@ -83,15 +98,20 @@
 
         <section class="panel">
             <h2 class="panel-title">
-                <span data-i18n="snowpad_title">rysuj w śniegu</span>
+                <span data-i18n="snowpad_title">świąteczne rysowanie w śniegu</span>
                 <span class="tag blue" data-i18n="snowpad_tag">mini zabawa</span>
             </h2>
             <div class="snow-pad-wrap">
-                <canvas id="snow-pad" width="520" height="150"></canvas>
+                <canvas id="snow-pad" width="560" height="170"></canvas>
                 <div class="snow-pad-controls">
+                    <button class="hud-btn stamp-btn active" data-stamp="snow" type="button" data-i18n="stamp_snow">❄️ Ślad</button>
+                    <button class="hud-btn stamp-btn" data-stamp="red" type="button" data-i18n="stamp_red">🔴 Bombka</button>
+                    <button class="hud-btn stamp-btn" data-stamp="tree" type="button" data-i18n="stamp_tree">🌲 Choinka</button>
+                    <button class="hud-btn stamp-btn" data-stamp="star" type="button" data-i18n="stamp_star">⭐ Gwiazdka</button>
                     <button id="snow-pad-clear" class="hud-btn" type="button" data-i18n="snowpad_clear">wyczyść śnieg</button>
-                    <span data-i18n="snowpad_hint">Kliknij i przeciągnij, żeby coś wydeptać w śniegu.</span>
+                    <button id="snow-pad-save" class="hud-btn" type="button" data-i18n="snowpad_save">zapisz PNG</button>
                 </div>
+                <span class="snow-pad-controls" data-i18n="snowpad_hint">Kliknij i przeciągnij po śniegu albo postaw bombkę/choinkę.</span>
             </div>
         </section>
 
@@ -103,11 +123,11 @@
             <ul class="logbook-list">
                 <li>
                     <span class="log-date">2026-12-14</span>
-                    <span data-i18n="log_1">Nowy, przyjemniejszy wygląd strony, zdjęcie z boiska w śniegu, sekcja o narwik.edu.pl i przełącznik PL/EN.</span>
+                    <span data-i18n="log_1">Świąteczna aktualizacja: odliczanie do Wigilii, lampki, dżingiel, stemple w śniegu i powiększanie zdjęcia.</span>
                 </li>
                 <li>
                     <span class="log-date">2026-10-31</span>
-                    <span data-i18n="log_2">Pierwsza wersja kripusek.top napisana na boisku szkolnym w śniegu + pierwszy wpis na blogu.</span>
+                    <span data-i18n="log_2">Pierwsza wersja kripusek.top napisana w śniegu + pierwszy wpis na blogu.</span>
                 </li>
                 <li>
                     <span class="log-date">2026-09-10</span>
@@ -119,10 +139,10 @@
         <section class="panel">
             <h2 class="panel-title">
                 <span data-i18n="gb_title">księga gości</span>
-                <span class="tag rose" data-i18n="gb_tag">na moim serwerze srvcs2</span>
+                <span class="tag rose" data-i18n="gb_tag">srvcs2</span>
             </h2>
             <p style="margin-top:0; font-size:13.5px; color:var(--muted);" data-i18n="gb_desc">
-                Zostaw po sobie ślad w publicznej księdze gości — bez logowania.
+                Zostaw świąteczne życzenia albo ślad w publicznej księdze gości — bez logowania.
             </p>
             <form id="gb-form" class="gb-form">
                 <div class="gb-row">
@@ -130,17 +150,20 @@
                     <button id="gb-submit" class="gb-submit" type="submit" data-i18n="gb_submit">wpisz się</button>
                 </div>
                 <textarea id="gb-message" class="gb-textarea" maxlength="280" data-i18n-ph="gb_msg_ph" placeholder="napisz coś (max 280 znaków)..." required></textarea>
-                <div id="gb-status" class="gb-status"></div>
+                <div class="gb-foot-row">
+                    <span id="gb-status" class="gb-status"></span>
+                    <span id="gb-chars">0 / 280</span>
+                </div>
             </form>
             <ul id="gb-entries" class="gb-entries">
-                <li class="gb-entry">Loading guestbook...</li>
+                <li class="gb-entry" data-i18n="gb_loading">Ładowanie księgi gości...</li>
             </ul>
         </section>
 
         <footer class="site-footer">
             <div class="badges-row">
                 <a class="badge-88x31" href="index.html" style="background:#dbeafe;color:#1e2430;">KRIPUSEK<br>.TOP</a>
-                <span class="badge-88x31" style="background:#fce7f3;color:#be185d;">NO AI<br>SLOP</span>
+                <span class="badge-88x31" style="background:#fee2e2;color:#b91c1c;">XMAS<br>2026 🎄</span>
                 <span class="badge-88x31" style="background:#1e2430;color:#86efac;">CODED<br>IN SNOW</span>
                 <a class="badge-88x31" href="https://narwik.edu.pl" target="_blank" rel="noopener" style="background:#dcfce7;color:#15803d;">NARWIK<br>.EDU.PL</a>
             </div>
@@ -150,13 +173,27 @@
         </footer>
     </div>
 
-    <script src="site.js?v=6"></script>
+    <div id="lightbox" class="lightbox-backdrop">
+        <img src="images/snow-pitch.jpg" alt="kripusek.top written in snow full view">
+    </div>
+
+    <script src="site.js?v=7"></script>
     <script>
         (function () {
             const API = 'https://guestbook.kripusek.top/api/guestbook';
             const listEl = document.getElementById('gb-entries');
             const form = document.getElementById('gb-form');
+            const nameInput = document.getElementById('gb-name');
+            const msgInput = document.getElementById('gb-message');
+            const charsEl = document.getElementById('gb-chars');
             const statusEl = document.getElementById('gb-status');
+
+            const savedNick = localStorage.getItem('krip_gb_nick');
+            if (savedNick) nameInput.value = savedNick;
+
+            msgInput.addEventListener('input', () => {
+                charsEl.textContent = `${msgInput.value.length} / 280`;
+            });
 
             function esc(str) {
                 const d = document.createElement('div');
@@ -166,7 +203,7 @@
 
             function render(entries) {
                 if (!entries || !entries.length) {
-                    listEl.innerHTML = '<li class="gb-entry">No entries yet.</li>';
+                    listEl.innerHTML = `<li class="gb-entry">${esc(window.kripGetText('gb_empty'))}</li>`;
                     return;
                 }
                 listEl.innerHTML = entries.map(e => `
@@ -186,17 +223,18 @@
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     render(await res.json());
                 } catch (err) {
-                    listEl.innerHTML = '<li class="gb-entry">Could not reach guestbook.kripusek.top</li>';
+                    listEl.innerHTML = `<li class="gb-entry">${esc(window.kripGetText('gb_net_err'))}</li>`;
                 }
             }
 
             form.addEventListener('submit', async function (ev) {
                 ev.preventDefault();
-                const name = document.getElementById('gb-name').value.trim();
-                const message = document.getElementById('gb-message').value.trim();
+                const name = nameInput.value.trim();
+                const message = msgInput.value.trim();
                 if (!name || !message) return;
 
-                statusEl.textContent = '...';
+                localStorage.setItem('krip_gb_nick', name);
+                statusEl.textContent = window.kripGetText('gb_sending');
                 try {
                     const res = await fetch(API, {
                         method: 'POST',
@@ -208,11 +246,12 @@
                         statusEl.textContent = data.error || 'Error.';
                         return;
                     }
-                    document.getElementById('gb-message').value = '';
-                    statusEl.textContent = 'OK!';
+                    msgInput.value = '';
+                    charsEl.textContent = '0 / 280';
+                    statusEl.textContent = window.kripGetText('gb_sent');
                     loadEntries();
                 } catch (err) {
-                    statusEl.textContent = 'Network error.';
+                    statusEl.textContent = window.kripGetText('gb_net_err');
                 }
             });
 

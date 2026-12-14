@@ -1,4 +1,4 @@
-// kripusek.top shared script: hit counter, theme toggle, PL/EN switcher & snow pad
+// kripusek.top shared script: hit counter, festive UI, PL/EN switcher, snow pad & lightbox
 (function () {
     // 1. Visitor Hit Counter
     const counterEl = document.getElementById('hit-count');
@@ -47,7 +47,136 @@
         themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
     }
 
-    // 3. PL / EN Language Switcher
+    // 3. Festive Lights Toggle
+    const lightsBtn = document.getElementById('lights-toggle');
+    let lightsOn = localStorage.getItem('krip_lights') !== 'off';
+    function applyLights(next) {
+        lightsOn = next;
+        document.documentElement.setAttribute('data-lights', lightsOn ? 'on' : 'off');
+        localStorage.setItem('krip_lights', lightsOn ? 'on' : 'off');
+        if (lightsBtn) lightsBtn.classList.toggle('active', lightsOn);
+    }
+    applyLights(lightsOn);
+    if (lightsBtn) {
+        lightsBtn.addEventListener('click', () => applyLights(!lightsOn));
+    }
+
+    // 4. Gentle Snowfall Background (always position:fixed inline so it never shifts layout)
+    const snowBtn = document.getElementById('snow-toggle');
+    const bgCanvas = document.getElementById('bg-snow');
+    let snowOn = localStorage.getItem('krip_bgsnow') !== 'off';
+    if (bgCanvas) {
+        const sctx = bgCanvas.getContext('2d');
+        let sw = 0, sh = 0;
+        const flakes = Array.from({ length: 42 }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 2 + 1.2,
+            vy: Math.random() * 0.75 + 0.35,
+            vx: (Math.random() - 0.5) * 0.3
+        }));
+
+        function resizeSnow() {
+            sw = bgCanvas.width = window.innerWidth;
+            sh = bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSnow);
+        resizeSnow();
+
+        function updateSnowUi() {
+            if (snowBtn) snowBtn.classList.toggle('active', snowOn);
+            if (!snowOn) sctx.clearRect(0, 0, sw, sh);
+        }
+        updateSnowUi();
+
+        if (snowBtn) {
+            snowBtn.addEventListener('click', () => {
+                snowOn = !snowOn;
+                localStorage.setItem('krip_bgsnow', snowOn ? 'on' : 'off');
+                updateSnowUi();
+            });
+        }
+
+        function snowTick() {
+            if (snowOn) {
+                sctx.clearRect(0, 0, sw, sh);
+                sctx.fillStyle = theme === 'dark' ? 'rgba(226, 232, 240, 0.45)' : 'rgba(100, 140, 190, 0.38)';
+                for (const f of flakes) {
+                    f.y += f.vy;
+                    f.x += f.vx;
+                    if (f.y > sh) { f.y = -4; f.x = Math.random() * sw; }
+                    if (f.x > sw) f.x = 0;
+                    if (f.x < 0) f.x = sw;
+                    sctx.beginPath();
+                    sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    sctx.fill();
+                }
+            }
+            requestAnimationFrame(snowTick);
+        }
+        snowTick();
+    }
+
+    // 5. Optional 8-bit Jingle Bells chime (only on click)
+    const jingleBtn = document.getElementById('jingle-btn');
+    if (jingleBtn) {
+        let playing = false;
+        jingleBtn.addEventListener('click', () => {
+            if (playing) return;
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            playing = true;
+            jingleBtn.classList.add('active');
+            const ctx = new AudioCtx();
+            const notes = [
+                [659.25, 0.16], [659.25, 0.16], [659.25, 0.32],
+                [659.25, 0.16], [659.25, 0.16], [659.25, 0.32],
+                [659.25, 0.16], [783.99, 0.16], [523.25, 0.22], [587.33, 0.12], [659.25, 0.48]
+            ];
+            let t = ctx.currentTime + 0.03;
+            notes.forEach(([freq, dur]) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.08, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.9);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(t);
+                osc.stop(t + dur * 0.92);
+                t += dur;
+            });
+            setTimeout(() => {
+                playing = false;
+                jingleBtn.classList.remove('active');
+                ctx.close();
+            }, 2800);
+        });
+    }
+
+    // 6. Christmas Countdown Helper
+    function getXmasText(lang) {
+        const now = new Date();
+        const year = now.getFullYear();
+        const today = new Date(year, now.getMonth(), now.getDate());
+        let target = new Date(year, 11, 24);
+        if (today > new Date(year, 11, 26)) {
+            target = new Date(year + 1, 11, 24);
+        }
+        const diffDays = Math.round((target - today) / 86400000);
+        if (diffDays <= 0 && today.getMonth() === 11 && today.getDate() <= 26) {
+            return lang === 'pl' ? '🎄 Wesołych Świąt!' : '🎄 Merry Christmas!';
+        }
+        if (lang === 'pl') {
+            const word = diffDays === 1 ? 'dzień' : 'dni';
+            return `🎄 Do Wigilii: ${diffDays} ${word}`;
+        }
+        const wordEn = diffDays === 1 ? 'day' : 'days';
+        return `🎄 Christmas Eve in ${diffDays} ${wordEn}`;
+    }
+
+    // 7. PL / EN Language Switcher
     const translations = {
         pl: {
             nav_home: '[start]',
@@ -58,32 +187,43 @@
             nav_gh: '[github ↗]',
             visits_label: 'ODWIEDZINY:',
             home_title: 'nawigator',
-            home_tag: '2026',
+            home_tag: 'edycja zimowa 2026',
             home_intro: 'Cześć! To jest kripusek.top — moje miejsce w sieci. Cały pomysł i pierwszy napis powstał w śniegu na boisku.',
-            snow_caption: 'kripusek.top wydeptane w śniegu',
+            snow_caption: 'kliknij, żeby powiększyć zdjęcie',
             card_hw_desc: 'Krip-pad, ploter z Endera, PCB i elektronika.',
             card_blog_desc: 'Notatki, devlogi i wpisy ze Stardance.',
             card_sw_desc: 'Dzwonek, NaTrasie, WebOS, Odysseus i inne.',
+            card_other_title: 'Inne',
             card_other_desc: 'CS2 autoexec, ściągawka git, prezentacje.',
             school_title: 'szkoła',
             school_tag: 'narwik.edu.pl',
             school_text: 'Link do strony mojej szkoły — narwik.edu.pl. Działa tu też nasz Narwik Hack Club.',
             school_btn: 'narwik.edu.pl ↗',
-            snowpad_title: 'rysuj w śniegu',
+            snowpad_title: 'świąteczne rysowanie w śniegu',
             snowpad_tag: 'mini zabawa',
-            snowpad_hint: 'Kliknij i przeciągnij, żeby coś wydeptać w śniegu.',
+            snowpad_hint: 'Kliknij i przeciągnij po śniegu albo postaw bombkę/choinkę.',
             snowpad_clear: 'wyczyść śnieg',
+            snowpad_save: 'zapisz PNG',
+            stamp_snow: '❄️ Ślad',
+            stamp_red: '🔴 Bombka',
+            stamp_tree: '🌲 Choinka',
+            stamp_star: '⭐ Gwiazdka',
             logbook_title: 'logbook',
             logbook_tag: 'dziennik zmian',
-            log_1: 'Odświeżony wygląd, tryb jasny/ciemny, rysowanie w śniegu i przełącznik PL/EN.',
+            log_1: 'Świąteczna aktualizacja: odliczanie do Wigilii, lampki, dżingiel, stemple w śniegu i powiększanie zdjęcia.',
             log_2: 'Pierwsza wersja kripusek.top napisana w śniegu + pierwszy wpis na blogu.',
             log_3: 'Zbudowałem Krip-pad (własny hackpad do osu!mania) podczas Hack Club Stardance.',
             gb_title: 'księga gości',
             gb_tag: 'srvcs2',
-            gb_desc: 'Zostaw po sobie ślad w publicznej księdze gości — bez logowania.',
+            gb_desc: 'Zostaw świąteczne życzenia albo ślad w publicznej księdze gości — bez logowania.',
             gb_name_ph: 'twój nick / imię',
             gb_msg_ph: 'napisz coś (max 280 znaków)...',
             gb_submit: 'wpisz się',
+            gb_loading: 'Ładowanie księgi gości...',
+            gb_empty: 'Brak wpisów — bądź pierwszy!',
+            gb_sending: 'Wysyłanie...',
+            gb_sent: 'Wpis dodany!',
+            gb_net_err: 'Nie udało się połączyć z guestbook.kripusek.top',
             hw_title: 'projekty hardware',
             hw_tag: 'PCB i elektronika',
             hw_krippad: 'Własny hackpad zbudowany do osu!mania podczas Hack Club Stardance.',
@@ -126,32 +266,43 @@
             nav_gh: '[github ↗]',
             visits_label: 'VISITS:',
             home_title: 'navigator',
-            home_tag: '2026',
+            home_tag: 'winter edition 2026',
             home_intro: 'Hi! Welcome to kripusek.top — my corner of the internet. The whole idea started in the snow.',
-            snow_caption: 'kripusek.top stomped in the snow',
+            snow_caption: 'click to view full photo',
             card_hw_desc: 'Krip-pad, Ender plotter, PCBs & electronics.',
             card_blog_desc: 'Notes, devlogs & Stardance entries.',
             card_sw_desc: 'Dzwonek, NaTrasie, WebOS, Odysseus & more.',
+            card_other_title: 'Other',
             card_other_desc: 'CS2 autoexec, git cheatsheet, presentations.',
             school_title: 'school',
             school_tag: 'narwik.edu.pl',
             school_text: 'Check out my school website — narwik.edu.pl. We also run Narwik Hack Club there.',
             school_btn: 'narwik.edu.pl ↗',
-            snowpad_title: 'draw in the snow',
+            snowpad_title: 'festive snow drawing',
             snowpad_tag: 'mini toy',
-            snowpad_hint: 'Click and drag to stomp footprints in the snow.',
+            snowpad_hint: 'Click and drag in the snow, or drop baubles & trees.',
             snowpad_clear: 'reset snow',
+            snowpad_save: 'save PNG',
+            stamp_snow: '❄️ Footstep',
+            stamp_red: '🔴 Bauble',
+            stamp_tree: '🌲 Tree',
+            stamp_star: '⭐ Star',
             logbook_title: 'logbook',
             logbook_tag: 'ship log',
-            log_1: 'Fresh look, light/dark mode, snow drawing pad & PL/EN switcher.',
+            log_1: 'Holiday update: Christmas countdown, fairy lights, 8-bit chime, snow stamps & photo zoom.',
             log_2: 'First version of kripusek.top written in the snow + first blog post.',
             log_3: 'Built Krip-pad (custom osu!mania hackpad) during Hack Club Stardance.',
             gb_title: 'guestbook',
             gb_tag: 'srvcs2',
-            gb_desc: 'Leave a note in the public guestbook — no login needed.',
+            gb_desc: 'Leave holiday wishes or a quick note in the guestbook — no login needed.',
             gb_name_ph: 'your name / nick',
             gb_msg_ph: 'write something (max 280 chars)...',
             gb_submit: 'sign guestbook',
+            gb_loading: 'Loading guestbook...',
+            gb_empty: 'No entries yet — be the first!',
+            gb_sending: 'Sending...',
+            gb_sent: 'Signed!',
+            gb_net_err: 'Could not reach guestbook.kripusek.top',
             hw_title: 'hardware projects',
             hw_tag: 'PCBs & electronics',
             hw_krippad: 'Custom hardware hackpad built for osu!mania during Hack Club Stardance.',
@@ -187,6 +338,11 @@
         }
     };
 
+    window.kripGetText = function (key) {
+        const lang = localStorage.getItem('krip_lang') || 'pl';
+        return (translations[lang] && translations[lang][key]) || key;
+    };
+
     function applyLang(lang) {
         const dict = translations[lang] || translations.pl;
         document.documentElement.lang = lang;
@@ -205,6 +361,9 @@
         document.querySelectorAll('.lang-btn').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.lang === lang);
         });
+
+        const xmasEl = document.getElementById('xmas-countdown');
+        if (xmasEl) xmasEl.textContent = getXmasText(lang);
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -214,40 +373,82 @@
     const savedLang = localStorage.getItem('krip_lang') || 'pl';
     applyLang(savedLang);
 
-    // 4. Mini "Draw in the snow" pixel pad
+    // 8. Photo Lightbox
+    const trigger = document.getElementById('snow-photo-trigger');
+    const lightbox = document.getElementById('lightbox');
+    if (trigger && lightbox) {
+        trigger.addEventListener('click', () => lightbox.classList.add('open'));
+        lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') lightbox.classList.remove('open');
+        });
+    }
+
+    // 9. Festive Snow Drawing Pad with stamps & PNG export
     const pad = document.getElementById('snow-pad');
     if (pad) {
         const pctx = pad.getContext('2d');
         const cell = 6;
         let drawing = false;
+        let brush = 'snow';
 
         function clearPad() {
             pctx.fillStyle = '#eef4fa';
             pctx.fillRect(0, 0, pad.width, pad.height);
             pctx.fillStyle = '#b6c8dc';
             pctx.font = 'bold 14px Courier New, monospace';
-            pctx.fillText('KRIPUSEK.TOP', 16, 26);
+            pctx.fillText('KRIPUSEK.TOP ❄️', 16, 26);
         }
         clearPad();
 
-        function stomp(ev) {
+        document.querySelectorAll('.stamp-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                brush = btn.dataset.stamp;
+                document.querySelectorAll('.stamp-btn').forEach(b => b.classList.toggle('active', b === btn));
+            });
+        });
+
+        function drawAt(ev, isDown) {
             const rect = pad.getBoundingClientRect();
             const scaleX = pad.width / rect.width;
             const scaleY = pad.height / rect.height;
-            const x = Math.floor(((ev.clientX - rect.left) * scaleX) / cell) * cell;
-            const y = Math.floor(((ev.clientY - rect.top) * scaleY) / cell) * cell;
-            pctx.fillStyle = '#94adc8';
-            pctx.fillRect(x, y, cell, cell);
-            pctx.fillStyle = '#6b85a3';
-            pctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+            const px = (ev.clientX - rect.left) * scaleX;
+            const py = (ev.clientY - rect.top) * scaleY;
+
+            if (brush === 'snow') {
+                const x = Math.floor(px / cell) * cell;
+                const y = Math.floor(py / cell) * cell;
+                pctx.fillStyle = '#94adc8';
+                pctx.fillRect(x, y, cell, cell);
+                pctx.fillStyle = '#6b85a3';
+                pctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+            } else if (isDown) {
+                pctx.font = '20px sans-serif';
+                pctx.textAlign = 'center';
+                pctx.textBaseline = 'middle';
+                const icon = brush === 'red' ? '🔴' : brush === 'tree' ? '🎄' : '⭐';
+                pctx.fillText(icon, px, py);
+                pctx.textAlign = 'left';
+                pctx.textBaseline = 'alphabetic';
+            }
         }
 
-        pad.addEventListener('pointerdown', (e) => { drawing = true; pad.setPointerCapture(e.pointerId); stomp(e); });
-        pad.addEventListener('pointermove', (e) => { if (drawing) stomp(e); });
+        pad.addEventListener('pointerdown', (e) => { drawing = true; pad.setPointerCapture(e.pointerId); drawAt(e, true); });
+        pad.addEventListener('pointermove', (e) => { if (drawing && brush === 'snow') drawAt(e, false); });
         pad.addEventListener('pointerup', () => { drawing = false; });
         pad.addEventListener('pointercancel', () => { drawing = false; });
 
         const clearBtn = document.getElementById('snow-pad-clear');
         if (clearBtn) clearBtn.addEventListener('click', clearPad);
+
+        const saveBtn = document.getElementById('snow-pad-save');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                const a = document.createElement('a');
+                a.download = 'kripusek-snow.png';
+                a.href = pad.toDataURL('image/png');
+                a.click();
+            });
+        }
     }
 })();
