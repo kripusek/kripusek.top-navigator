@@ -1,47 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>Software — kripusek.top</title>
 </head>
 <body>
-    <canvas id="snow-canvas"></canvas>
-
     <div class="page">
         <header class="site-header">
             <div class="header-top">
                 <a class="logo-box" href="index.html">Kripusek.top</a>
                 <div class="hud-meta">
-                    <span class="hit-counter"><span>VISITS:</span><span id="hit-count">000000</span></span>
-                    <button id="snow-toggle" class="snow-btn" type="button">[snow: ON]</button>
+                    <span class="hit-counter"><span data-i18n="visits_label">ODWIEDZINY:</span><span id="hit-count">000000</span></span>
+                    <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
+                    <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
                 </div>
             </div>
             <nav class="top-nav">
-                <a href="index.html">[home]</a>
-                <a href="hardware.html">[hardware]</a>
-                <a class="active" href="software.html">[software]</a>
-                <a href="blog.html">[blog]</a>
-                <a href="other.html">[other]</a>
-                <a href="https://github.com/kripusek" target="_blank" rel="noopener">[github ↗]</a>
+                <a href="index.html" data-i18n="nav_home">[start]</a>
+                <a href="hardware.html" data-i18n="nav_hw">[hardware]</a>
+                <a class="active" href="software.html" data-i18n="nav_sw">[software]</a>
+                <a href="blog.html" data-i18n="nav_blog">[blog]</a>
+                <a href="other.html" data-i18n="nav_other">[inne]</a>
+                <a href="https://github.com/kripusek" target="_blank" rel="noopener" data-i18n="nav_gh">[github ↗]</a>
             </nav>
         </header>
 
         <section class="panel">
             <h2 class="panel-title">
-                <span>web &amp; subdomains</span>
-                <span class="tag cyan">live</span>
+                <span data-i18n="sw_web_title">strony i subdomeny</span>
+                <span class="tag blue">live</span>
             </h2>
             <div class="item-grid">
                 <div class="item-card">
                     <div>
                         <h3>bio.kripusek.top</h3>
-                        <p>Personal bio site made for the Stardance challenge.</p>
+                        <p data-i18n="sw_bio">Strona bio zrobiona na wyzwanie Stardance.</p>
                     </div>
                     <div class="item-footer">
-                        <span class="tag cyan">Web</span>
+                        <span class="tag blue">Web</span>
                         <a class="btn-link" href="https://bio.kripusek.top" target="_blank" rel="noopener">Open ↗</a>
                     </div>
                 </div>
@@ -49,10 +48,10 @@
                 <div class="item-card">
                     <div>
                         <h3>webos.kripusek.top</h3>
-                        <p>Web-based desktop OS running right inside the browser.</p>
+                        <p data-i18n="sw_webos">Webowy system operacyjny działający prosto w przeglądarce.</p>
                     </div>
                     <div class="item-footer">
-                        <span class="tag cyan">WebOS</span>
+                        <span class="tag blue">WebOS</span>
                         <a class="btn-link" href="https://webos.kripusek.top" target="_blank" rel="noopener">Open ↗</a>
                     </div>
                 </div>
@@ -60,10 +59,10 @@
                 <div class="item-card">
                     <div>
                         <h3>nasa.kripusek.top</h3>
-                        <p>Bing searcher with NASA pictures in the background.</p>
+                        <p data-i18n="sw_nasa">Wyszukiwarka Bing ze zdjęciami NASA w tle.</p>
                     </div>
                     <div class="item-footer">
-                        <span class="tag cyan">Web</span>
+                        <span class="tag blue">Web</span>
                         <a class="btn-link" href="https://nasa.kripusek.top" target="_blank" rel="noopener">Open ↗</a>
                     </div>
                 </div>
@@ -72,17 +71,17 @@
 
         <section class="panel">
             <h2 class="panel-title">
-                <span>android apps</span>
-                <span class="tag lime">mobile</span>
+                <span data-i18n="sw_android_title">aplikacje na Androida</span>
+                <span class="tag green">mobile</span>
             </h2>
             <div class="item-grid">
                 <div class="item-card">
                     <div>
                         <h3>Dzwonek</h3>
-                        <p>Mobilny klient Librus Synergia na Androida.</p>
+                        <p data-i18n="sw_dzwonek">Mobilny klient Librus Synergia na Androida.</p>
                     </div>
                     <div class="item-footer">
-                        <span class="tag lime">Android</span>
+                        <span class="tag green">Android</span>
                         <a class="btn-link" href="https://github.com/kripusek/Dzwonek" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </div>
@@ -90,10 +89,10 @@
                 <div class="item-card">
                     <div>
                         <h3>NaTrasie</h3>
-                        <p>Mapa GPS autobusów i tramwajów w Warszawie na Androida.</p>
+                        <p data-i18n="sw_natrasie">Mapa GPS autobusów i tramwajów w Warszawie na Androida.</p>
                     </div>
                     <div class="item-footer">
-                        <span class="tag lime">Android</span>
+                        <span class="tag green">Android</span>
                         <a class="btn-link" href="https://github.com/kripusek/NaTrasie" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </div>
@@ -101,10 +100,10 @@
                 <div class="item-card">
                     <div>
                         <h3>Pelican Control</h3>
-                        <p>Natywny panel Pelican na Androida z administracją i zakładkami CS2.</p>
+                        <p data-i18n="sw_pelican">Natywny panel Pelican na Androida z administracją i zakładkami CS2.</p>
                     </div>
                     <div class="item-footer">
-                        <span class="tag lime">Android</span>
+                        <span class="tag green">Android</span>
                         <a class="btn-link" href="https://github.com/kripusek/pelican-control-android" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </div>
@@ -112,10 +111,10 @@
                 <div class="item-card">
                     <div>
                         <h3>Odysseus Mobile</h3>
-                        <p>Native mobile remote for Odysseus self-hosted AI workspace over LAN.</p>
+                        <p data-i18n="sw_odysseus_mob">Natywny pilot na telefon do self-hosted workspace AI Odysseus po LAN.</p>
                     </div>
                     <div class="item-footer">
-                        <span class="tag lime">Android</span>
+                        <span class="tag green">Android</span>
                         <a class="btn-link" href="https://github.com/kripusek/odysseus-mobile" target="_blank" rel="noopener">GitHub ↗</a>
                     </div>
                 </div>
@@ -124,14 +123,14 @@
 
         <section class="panel">
             <h2 class="panel-title">
-                <span>systems, AI &amp; bots</span>
-                <span class="tag pink">code</span>
+                <span data-i18n="sw_sys_title">systemy, AI i boty</span>
+                <span class="tag rose">code</span>
             </h2>
             <div class="item-grid">
                 <div class="item-card">
                     <div>
                         <h3>odysseus</h3>
-                        <p>Self-hosted AI workspace.</p>
+                        <p data-i18n="sw_odysseus">Self-hosted środowisko AI (workspace).</p>
                     </div>
                     <div class="item-footer">
                         <span class="tag">AI</span>
@@ -142,7 +141,7 @@
                 <div class="item-card">
                     <div>
                         <h3>scarlett-d3d12-runtime</h3>
-                        <p>Experimental Windows Direct3D 12 compatibility layer and shader translator.</p>
+                        <p data-i18n="sw_scarlett">Eksperymentalna warstwa zgodności Direct3D 12 i translator shaderów na Windowsa.</p>
                     </div>
                     <div class="item-footer">
                         <span class="tag">Graphics</span>
@@ -153,7 +152,7 @@
                 <div class="item-card">
                     <div>
                         <h3>krip-slack-bot</h3>
-                        <p>Slack bot that responds to messages 24/7.</p>
+                        <p data-i18n="sw_slack">Bot na Slacka odpowiadający na wiadomości 24/7.</p>
                     </div>
                     <div class="item-footer">
                         <span class="tag">Bot</span>
@@ -164,7 +163,7 @@
                 <div class="item-card">
                     <div>
                         <h3>kribuntu</h3>
-                        <p>Custom Linux / distro experiments.</p>
+                        <p data-i18n="sw_kribuntu">Własne eksperymenty z Linuksem i dystrybucją.</p>
                     </div>
                     <div class="item-footer">
                         <span class="tag">OS</span>
@@ -175,10 +174,10 @@
         </section>
 
         <footer class="site-footer">
-            <a href="index.html">← back to kripusek.top</a>
+            <a href="index.html" data-i18n="back_home">← powrót na kripusek.top</a>
         </footer>
     </div>
 
-    <script src="site.js?v=3"></script>
+    <script src="site.js?v=4"></script>
 </body>
 </html>

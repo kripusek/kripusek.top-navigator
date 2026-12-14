@@ -1,35 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My first entry — kripusek.top</title>
-    <link rel="stylesheet" href="../style.css?v=3">
+    <link rel="stylesheet" href="../style.css?v=4">
     <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
 </head>
 <body>
-    <canvas id="snow-canvas"></canvas>
-
     <div class="page">
         <header class="site-header">
             <div class="header-top">
                 <a class="logo-box" href="../index.html">Kripusek.top</a>
                 <div class="hud-meta">
-                    <button id="snow-toggle" class="snow-btn" type="button">[snow: ON]</button>
+                    <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
+                    <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
                 </div>
             </div>
             <nav class="top-nav">
-                <a href="../index.html">[home]</a>
-                <a href="../hardware.html">[hardware]</a>
-                <a href="../software.html">[software]</a>
-                <a class="active" href="../blog.html">[blog]</a>
-                <a href="../other.html">[other]</a>
+                <a href="../index.html" data-i18n="nav_home">[start]</a>
+                <a href="../hardware.html" data-i18n="nav_hw">[hardware]</a>
+                <a href="../software.html" data-i18n="nav_sw">[software]</a>
+                <a class="active" href="../blog.html" data-i18n="nav_blog">[blog]</a>
+                <a href="../other.html" data-i18n="nav_other">[inne]</a>
             </nav>
         </header>
 
         <article class="post-content">
             <h1>My first entry</h1>
-            <p style="color:#00ffff; font-family:'Courier New',monospace;">31.10.2026</p>
+            <p style="color:var(--blue); font-family:'Courier New',monospace;">31.10.2026</p>
 
             <h2>Hi</h2>
             <p>This is where I just wanted to thank stardance for doing their ysws, it was really nice</p>
@@ -38,14 +37,14 @@
 
             <img src="https://stardance.hackclub.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NDA2ODM4LCJwdXIiOiJibG9iX2lkIn19--d0e0091b7eae7d62274dc109fa8f8205ab071ef4/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbMTYwMCw5MDBdLCJzYXZlciI6eyJzdHJpcCI6dHJ1ZSwicXVhbGl0eSI6NzV9fSwicHVyIjoidmFyaWF0aW9uIn19--5394ecd620f1b8ee9be71be3f37cd22b8a88953c/2026-09-1015.14.367238284386086289473.jpg"
                  alt="My hackpad"
-                 style="max-width:100%; border:2px solid #fff;">
+                 style="max-width:100%; border:2px solid var(--border);">
         </article>
 
         <footer class="site-footer">
-            <a href="../blog.html">← back to blog</a>
+            <a href="../blog.html" data-i18n="back_blog">← powrót na bloga</a>
         </footer>
     </div>
 
-    <script src="../site.js?v=3"></script>
+    <script src="../site.js?v=4"></script>
 </body>
 </html>

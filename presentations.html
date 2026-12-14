@@ -1,38 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>Presentations — kripusek.top</title>
 </head>
 <body>
-    <canvas id="snow-canvas"></canvas>
-
     <div class="page">
         <header class="site-header">
             <div class="header-top">
                 <a class="logo-box" href="index.html">Kripusek.top</a>
                 <div class="hud-meta">
-                    <span class="hit-counter"><span>VISITS:</span><span id="hit-count">000000</span></span>
-                    <button id="snow-toggle" class="snow-btn" type="button">[snow: ON]</button>
+                    <span class="hit-counter"><span data-i18n="visits_label">ODWIEDZINY:</span><span id="hit-count">000000</span></span>
+                    <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
+                    <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
                 </div>
             </div>
             <nav class="top-nav">
-                <a href="index.html">[home]</a>
-                <a href="hardware.html">[hardware]</a>
-                <a href="software.html">[software]</a>
-                <a href="blog.html">[blog]</a>
-                <a class="active" href="other.html">[other]</a>
-                <a href="https://github.com/kripusek" target="_blank" rel="noopener">[github ↗]</a>
+                <a href="index.html" data-i18n="nav_home">[start]</a>
+                <a href="hardware.html" data-i18n="nav_hw">[hardware]</a>
+                <a href="software.html" data-i18n="nav_sw">[software]</a>
+                <a href="blog.html" data-i18n="nav_blog">[blog]</a>
+                <a class="active" href="other.html" data-i18n="nav_other">[inne]</a>
+                <a href="https://github.com/kripusek" target="_blank" rel="noopener" data-i18n="nav_gh">[github ↗]</a>
             </nav>
         </header>
 
         <section class="panel">
             <h2 class="panel-title">
                 <span>presentations</span>
-                <span class="tag pink">slides</span>
+                <span class="tag rose">slides</span>
             </h2>
             <div class="item-grid">
                 <div class="item-card">
@@ -49,10 +48,10 @@
         </section>
 
         <footer class="site-footer">
-            <a href="other.html">← back to other</a>
+            <a href="other.html" data-i18n="back_other">← powrót do inne</a>
         </footer>
     </div>
 
-    <script src="site.js?v=3"></script>
+    <script src="site.js?v=4"></script>
 </body>
 </html>

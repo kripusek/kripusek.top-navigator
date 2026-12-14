@@ -1,100 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
 <body>
-    <canvas id="snow-canvas"></canvas>
-
     <div class="page">
         <header class="site-header">
             <div class="header-top">
                 <a class="logo-box" href="index.html">Kripusek.top</a>
                 <div class="hud-meta">
                     <span class="hit-counter" title="Total visits to kripusek.top">
-                        <span>VISITS:</span>
+                        <span data-i18n="visits_label">ODWIEDZINY:</span>
                         <span id="hit-count">000000</span>
                     </span>
-                    <button id="snow-toggle" class="snow-btn" type="button">[snow: ON]</button>
+                    <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
+                    <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
                 </div>
             </div>
             <nav class="top-nav">
-                <a class="active" href="index.html">[home]</a>
-                <a href="hardware.html">[hardware]</a>
-                <a href="software.html">[software]</a>
-                <a href="blog.html">[blog]</a>
-                <a href="other.html">[other]</a>
-                <a href="https://github.com/kripusek" target="_blank" rel="noopener">[github ↗]</a>
+                <a class="active" href="index.html" data-i18n="nav_home">[start]</a>
+                <a href="hardware.html" data-i18n="nav_hw">[hardware]</a>
+                <a href="software.html" data-i18n="nav_sw">[software]</a>
+                <a href="blog.html" data-i18n="nav_blog">[blog]</a>
+                <a href="other.html" data-i18n="nav_other">[inne]</a>
+                <a href="https://github.com/kripusek" target="_blank" rel="noopener" data-i18n="nav_gh">[github ↗]</a>
             </nav>
         </header>
 
         <section class="panel">
             <h2 class="panel-title">
-                <span>navigator</span>
-                <span class="tag cyan">handmade HTML/CSS</span>
+                <span data-i18n="home_title">nawigator</span>
+                <span class="tag blue" data-i18n="home_tag">ręcznie pisany HTML/CSS</span>
             </h2>
-            <p style="margin-top:0;">
-                Welcome to <strong>kripusek.top</strong> — my corner of the internet. First version was coded in the snow on a school pitch. No frameworks, no tracking, just links and projects.
-            </p>
-            <div class="nav-cards">
-                <a class="nav-btn" href="hardware.html">
-                    <h3>Hardware</h3>
-                    <p>Krip-pad, Ender plotter, PCBs &amp; electronics.</p>
-                </a>
-                <a class="nav-btn" href="blog.html">
-                    <h3>Blog</h3>
-                    <p>Notes, devlogs &amp; Stardance entries.</p>
-                </a>
-                <a class="nav-btn alt" href="software.html">
-                    <h3>Software</h3>
-                    <p>Dzwonek, NaTrasie, WebOS, Odysseus &amp; more.</p>
-                </a>
-                <a class="nav-btn alt" href="other.html">
-                    <h3>Other</h3>
-                    <p>CS2 autoexec, git cheatsheet, presentations.</p>
-                </a>
+            <div class="hero-split">
+                <div>
+                    <p style="margin-top:0;" data-i18n="home_intro">
+                        Cześć! To jest kripusek.top — moje miejsce w sieci. Cały pomysł i pierwszy napis powstał w śniegu na szkolnym boisku.
+                    </p>
+                    <div class="nav-cards">
+                        <a class="nav-btn" href="hardware.html">
+                            <h3>Hardware</h3>
+                            <p data-i18n="card_hw_desc">Krip-pad, ploter z Endera, PCB i elektronika.</p>
+                        </a>
+                        <a class="nav-btn" href="blog.html">
+                            <h3>Blog</h3>
+                            <p data-i18n="card_blog_desc">Notatki, devlogi i wpisy ze Stardance.</p>
+                        </a>
+                        <a class="nav-btn alt" href="software.html">
+                            <h3>Software</h3>
+                            <p data-i18n="card_sw_desc">Dzwonek, NaTrasie, WebOS, Odysseus i inne.</p>
+                        </a>
+                        <a class="nav-btn alt" href="other.html">
+                            <h3>Other</h3>
+                            <p data-i18n="card_other_desc">CS2 autoexec, ściągawka git, prezentacje.</p>
+                        </a>
+                    </div>
+                </div>
+                <figure class="snow-photo-wrap" style="margin:0;">
+                    <img src="images/snow-pitch.jpg" alt="kripusek.top written in snow on school pitch">
+                    <figcaption class="snow-caption" data-i18n="snow_caption">kripusek.top wydeptane w śniegu na boisku</figcaption>
+                </figure>
             </div>
         </section>
 
         <section class="panel">
             <h2 class="panel-title">
-                <span>logbook</span>
-                <span class="tag lime">ship log</span>
+                <span data-i18n="school_title">moja szkoła</span>
+                <span class="tag green" data-i18n="school_tag">narwik.edu.pl</span>
+            </h2>
+            <div class="school-box">
+                <p style="margin:0; max-width:640px;" data-i18n="school_text">
+                    Chodzę do szkoły na Narwiku (narwik.edu.pl) — to właśnie na tutejszym boisku w śniegu powstało „kripusek.top”. Prowadzimy tu też szkolny Narwik Hack Club.
+                </p>
+                <a class="btn-link" href="https://narwik.edu.pl" target="_blank" rel="noopener" data-i18n="school_btn">narwik.edu.pl ↗</a>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">
+                <span data-i18n="logbook_title">logbook</span>
+                <span class="tag green" data-i18n="logbook_tag">dziennik zmian</span>
             </h2>
             <ul class="logbook-list">
                 <li>
                     <span class="log-date">2026-12-14</span>
-                    Overhauled kripusek.top + subpages, added real visitor counter, pixel snow &amp; logbook.
+                    <span data-i18n="log_1">Nowy, przyjemniejszy wygląd strony, zdjęcie z boiska w śniegu, sekcja o narwik.edu.pl i przełącznik PL/EN.</span>
                 </li>
                 <li>
                     <span class="log-date">2026-10-31</span>
-                    First version of kripusek.top written outside in the snow on a school pitch + first blog post.
+                    <span data-i18n="log_2">Pierwsza wersja kripusek.top napisana na boisku szkolnym w śniegu + pierwszy wpis na blogu.</span>
                 </li>
                 <li>
                     <span class="log-date">2026-09-10</span>
-                    Built Krip-pad (custom osu!mania hackpad) during Hack Club Stardance.
+                    <span data-i18n="log_3">Zbudowałem Krip-pad (własny hackpad do osu!mania) podczas Hack Club Stardance.</span>
                 </li>
             </ul>
         </section>
 
         <section class="panel">
             <h2 class="panel-title">
-                <span>guestbook</span>
-                <span class="tag pink">self-hosted on srvcs2</span>
+                <span data-i18n="gb_title">księga gości</span>
+                <span class="tag rose" data-i18n="gb_tag">na moim serwerze srvcs2</span>
             </h2>
-            <p style="margin-top:0; font-size:13.5px; color:var(--muted);">
-                Leave a note in the public logbook — no login needed.
+            <p style="margin-top:0; font-size:13.5px; color:var(--muted);" data-i18n="gb_desc">
+                Zostaw po sobie ślad w publicznej księdze gości — bez logowania.
             </p>
             <form id="gb-form" class="gb-form">
                 <div class="gb-row">
-                    <input id="gb-name" class="gb-input" type="text" maxlength="32" placeholder="your name / nick" required>
-                    <button id="gb-submit" class="gb-submit" type="submit">sign guestbook</button>
+                    <input id="gb-name" class="gb-input" type="text" maxlength="32" data-i18n-ph="gb_name_ph" placeholder="twój nick / imię" required>
+                    <button id="gb-submit" class="gb-submit" type="submit" data-i18n="gb_submit">wpisz się</button>
                 </div>
-                <textarea id="gb-message" class="gb-textarea" maxlength="280" placeholder="write something (max 280 chars)..." required></textarea>
+                <textarea id="gb-message" class="gb-textarea" maxlength="280" data-i18n-ph="gb_msg_ph" placeholder="napisz coś (max 280 znaków)..." required></textarea>
                 <div id="gb-status" class="gb-status"></div>
             </form>
             <ul id="gb-entries" class="gb-entries">
@@ -104,10 +124,10 @@
 
         <footer class="site-footer">
             <div class="badges-row">
-                <a class="badge-88x31" href="index.html" style="background:#00ffff;color:#141414;">KRIPUSEK<br>.TOP</a>
-                <span class="badge-88x31" style="background:#fa017d;color:#fff;">NO AI<br>SLOP</span>
-                <span class="badge-88x31" style="background:#141414;color:#00e600;">CODED<br>IN SNOW</span>
-                <a class="badge-88x31" href="https://github.com/kripusek" target="_blank" rel="noopener" style="background:#660085;color:#fff;">GITHUB<br>PAGES</a>
+                <a class="badge-88x31" href="index.html" style="background:#dbeafe;color:#1e2430;">KRIPUSEK<br>.TOP</a>
+                <span class="badge-88x31" style="background:#fce7f3;color:#be185d;">NO AI<br>SLOP</span>
+                <span class="badge-88x31" style="background:#1e2430;color:#86efac;">CODED<br>IN SNOW</span>
+                <a class="badge-88x31" href="https://narwik.edu.pl" target="_blank" rel="noopener" style="background:#dcfce7;color:#15803d;">NARWIK<br>.EDU.PL</a>
             </div>
             <p style="margin-top:12px;">
                 kripusek.top • <a href="https://bio.kripusek.top">bio</a> • <a href="https://webos.kripusek.top">webos</a> • <a href="https://nasa.kripusek.top">nasa</a>
@@ -115,7 +135,7 @@
         </footer>
     </div>
 
-    <script src="site.js?v=3"></script>
+    <script src="site.js?v=4"></script>
     <script>
         (function () {
             const API = 'https://guestbook.kripusek.top/api/guestbook';
@@ -131,7 +151,7 @@
 
             function render(entries) {
                 if (!entries || !entries.length) {
-                    listEl.innerHTML = '<li class="gb-entry">No entries yet. Be the first!</li>';
+                    listEl.innerHTML = '<li class="gb-entry">No entries yet.</li>';
                     return;
                 }
                 listEl.innerHTML = entries.map(e => `
@@ -161,7 +181,7 @@
                 const message = document.getElementById('gb-message').value.trim();
                 if (!name || !message) return;
 
-                statusEl.textContent = 'Sending...';
+                statusEl.textContent = '...';
                 try {
                     const res = await fetch(API, {
                         method: 'POST',
@@ -170,11 +190,11 @@
                     });
                     const data = await res.json();
                     if (!res.ok) {
-                        statusEl.textContent = data.error || 'Error sending message.';
+                        statusEl.textContent = data.error || 'Error.';
                         return;
                     }
                     document.getElementById('gb-message').value = '';
-                    statusEl.textContent = 'Signed!';
+                    statusEl.textContent = 'OK!';
                     loadEntries();
                 } catch (err) {
                     statusEl.textContent = 'Network error.';
