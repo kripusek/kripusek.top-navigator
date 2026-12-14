@@ -1,4 +1,4 @@
-// kripusek.top shared script: hit counter, festive UI, PL/EN switcher, snow pad & lightbox
+// kripusek.top shared script: hit counter, auto theme, PL/EN switcher, heightmap snow pad & festive toys
 (function () {
     // 1. Visitor Hit Counter
     const counterEl = document.getElementById('hit-count');
@@ -33,18 +33,37 @@
         })();
     }
 
-    // 2. Theme Switcher (light / dark)
-    const themeBtn = document.getElementById('theme-toggle');
-    let theme = localStorage.getItem('krip_theme') || 'light';
-    function applyTheme(next) {
-        theme = next;
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('krip_theme', theme);
-        if (themeBtn) themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    // 2. Theme Selector with Browser Auto-Detect
+    const themeSelect = document.getElementById('theme-select');
+    const mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    let themeMode = localStorage.getItem('krip_theme_mode') || 'auto';
+    let resolvedTheme = 'light';
+
+    function resolveTheme(mode) {
+        if (mode === 'auto') {
+            return (mediaQuery && mediaQuery.matches) ? 'dark' : 'light';
+        }
+        return mode;
     }
-    applyTheme(theme);
-    if (themeBtn) {
-        themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+    function applyThemeMode(mode) {
+        themeMode = mode;
+        localStorage.setItem('krip_theme_mode', mode);
+        resolvedTheme = resolveTheme(mode);
+        document.documentElement.setAttribute('data-theme', resolvedTheme);
+        if (themeSelect) themeSelect.value = mode;
+    }
+
+    applyThemeMode(themeMode);
+    if (themeSelect) {
+        themeSelect.addEventListener('change', () => applyThemeMode(themeSelect.value));
+    }
+    if (mediaQuery) {
+        const onSysChange = () => {
+            if (themeMode === 'auto') applyThemeMode('auto');
+        };
+        if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', onSysChange);
+        else if (mediaQuery.addListener) mediaQuery.addListener(onSysChange);
     }
 
     // 3. Festive Lights Toggle
@@ -61,14 +80,14 @@
         lightsBtn.addEventListener('click', () => applyLights(!lightsOn));
     }
 
-    // 4. Gentle Snowfall Background (always position:fixed inline so it never shifts layout)
+    // 4. Gentle Snowfall Background
     const snowBtn = document.getElementById('snow-toggle');
     const bgCanvas = document.getElementById('bg-snow');
     let snowOn = localStorage.getItem('krip_bgsnow') !== 'off';
     if (bgCanvas) {
         const sctx = bgCanvas.getContext('2d');
         let sw = 0, sh = 0;
-        const flakes = Array.from({ length: 42 }, () => ({
+        const flakes = Array.from({ length: 44 }, () => ({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
             r: Math.random() * 2 + 1.2,
@@ -100,7 +119,7 @@
         function snowTick() {
             if (snowOn) {
                 sctx.clearRect(0, 0, sw, sh);
-                sctx.fillStyle = theme === 'dark' ? 'rgba(226, 232, 240, 0.45)' : 'rgba(100, 140, 190, 0.38)';
+                sctx.fillStyle = resolvedTheme === 'light' ? 'rgba(100, 140, 190, 0.38)' : 'rgba(235, 244, 255, 0.45)';
                 for (const f of flakes) {
                     f.y += f.vy;
                     f.x += f.vx;
@@ -117,7 +136,7 @@
         snowTick();
     }
 
-    // 5. Optional 8-bit Jingle Bells chime (only on click)
+    // 5. Optional 8-bit Jingle Bells chime
     const jingleBtn = document.getElementById('jingle-btn');
     if (jingleBtn) {
         let playing = false;
@@ -176,7 +195,7 @@
         return `🎄 Christmas Eve in ${diffDays} ${wordEn}`;
     }
 
-    // 7. PL / EN Language Switcher
+    // 7. PL / EN Language Switcher (auto-detected from browser on first visit)
     const translations = {
         pl: {
             nav_home: '[start]',
@@ -186,6 +205,10 @@
             nav_other: '[inne]',
             nav_gh: '[github ↗]',
             visits_label: 'ODWIEDZINY:',
+            theme_auto: '🖥️ Auto',
+            theme_light: '☀️ Jasny',
+            theme_dark: '🌙 Ciemny',
+            theme_xmas: '🎄 Świąteczny',
             home_title: 'nawigator',
             home_tag: 'edycja zimowa 2026',
             home_intro: 'Cześć! To jest kripusek.top — moje miejsce w sieci. Cały pomysł i pierwszy napis powstał w śniegu na boisku.',
@@ -199,18 +222,25 @@
             school_tag: 'narwik.edu.pl',
             school_text: 'Link do strony mojej szkoły — narwik.edu.pl.',
             school_btn: 'narwik.edu.pl ↗',
-            snowpad_title: 'świąteczne rysowanie w śniegu',
-            snowpad_tag: 'mini zabawa',
-            snowpad_hint: 'Kliknij i przeciągnij po śniegu albo postaw bombkę/choinkę.',
-            snowpad_clear: 'wyczyść śnieg',
-            snowpad_save: 'zapisz PNG',
-            stamp_snow: '❄️ Ślad',
+            snowpad_title: 'symulator rysowania w śniegu',
+            snowpad_tag: '3D normal-mapping',
+            snowpad_hint: 'Przeciągnij patykiem, przejdź się zostawiając ślady butów albo rzuć śnieżką! Cienie i zwałki śniegu liczą się na żywo.',
+            snowpad_dust: '🌨️ Przyprósz',
+            snowpad_undo: '↩️ Cofnij',
+            snowpad_clear: '🔄 Świeży puch',
+            snowpad_save: '💾 Zapisz PNG',
+            snowpad_sound: '🔊 Chrup',
+            stamp_stick: '✏️ Patyk',
+            stamp_boot: '👣 Buty',
+            stamp_ball: '❄️ Śnieżka',
             stamp_red: '🔴 Bombka',
             stamp_tree: '🌲 Choinka',
             stamp_star: '⭐ Gwiazdka',
+            cocoa_label: '☕ Kubki gorącej czekolady:',
+            cocoa_btn: '+1 dolej',
             logbook_title: 'logbook',
             logbook_tag: 'dziennik zmian',
-            log_1: 'Świąteczna aktualizacja: odliczanie do Wigilii, lampki, dżingiel, stemple w śniegu i powiększanie zdjęcia.',
+            log_1: 'Realistyczne rysowanie w śniegu 3D (heightmap + cieniowanie), auto-wykrywanie motywu i tryb świąteczny.',
             log_2: 'Pierwsza wersja kripusek.top napisana w śniegu + pierwszy wpis na blogu.',
             log_3: 'Zbudowałem Krip-pad (własny hackpad do osu!mania) podczas Hack Club Stardance.',
             gb_title: 'księga gości',
@@ -265,6 +295,10 @@
             nav_other: '[other]',
             nav_gh: '[github ↗]',
             visits_label: 'VISITS:',
+            theme_auto: '🖥️ Auto',
+            theme_light: '☀️ Light',
+            theme_dark: '🌙 Dark',
+            theme_xmas: '🎄 Xmas',
             home_title: 'navigator',
             home_tag: 'winter edition 2026',
             home_intro: 'Hi! Welcome to kripusek.top — my corner of the internet. The whole idea started in the snow.',
@@ -278,18 +312,25 @@
             school_tag: 'narwik.edu.pl',
             school_text: 'Check out my school website — narwik.edu.pl.',
             school_btn: 'narwik.edu.pl ↗',
-            snowpad_title: 'festive snow drawing',
-            snowpad_tag: 'mini toy',
-            snowpad_hint: 'Click and drag in the snow, or drop baubles & trees.',
-            snowpad_clear: 'reset snow',
-            snowpad_save: 'save PNG',
-            stamp_snow: '❄️ Footstep',
+            snowpad_title: 'realistic snow drawing pad',
+            snowpad_tag: '3D normal-mapping',
+            snowpad_hint: 'Carve with a stick, walk leaving bootprints, or throw snowballs! Shadows & snow rims update in real time.',
+            snowpad_dust: '🌨️ Dust snow',
+            snowpad_undo: '↩️ Undo',
+            snowpad_clear: '🔄 Fresh powder',
+            snowpad_save: '💾 Save PNG',
+            snowpad_sound: '🔊 Crunch',
+            stamp_stick: '✏️ Stick',
+            stamp_boot: '👣 Boots',
+            stamp_ball: '❄️ Snowball',
             stamp_red: '🔴 Bauble',
             stamp_tree: '🌲 Tree',
             stamp_star: '⭐ Star',
+            cocoa_label: '☕ Cups of hot cocoa:',
+            cocoa_btn: '+1 pour',
             logbook_title: 'logbook',
             logbook_tag: 'ship log',
-            log_1: 'Holiday update: Christmas countdown, fairy lights, 8-bit chime, snow stamps & photo zoom.',
+            log_1: 'Ultra-realistic 3D heightmap snow drawing, browser auto-theme selector & cozy Xmas theme.',
             log_2: 'First version of kripusek.top written in the snow + first blog post.',
             log_3: 'Built Krip-pad (custom osu!mania hackpad) during Hack Club Stardance.',
             gb_title: 'guestbook',
@@ -339,14 +380,13 @@
     };
 
     window.kripGetText = function (key) {
-        const lang = localStorage.getItem('krip_lang') || 'pl';
+        const lang = localStorage.getItem('krip_lang') || ((navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en');
         return (translations[lang] && translations[lang][key]) || key;
     };
 
     function applyLang(lang) {
         const dict = translations[lang] || translations.pl;
         document.documentElement.lang = lang;
-        localStorage.setItem('krip_lang', lang);
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -367,11 +407,15 @@
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+        btn.addEventListener('click', () => {
+            localStorage.setItem('krip_lang', btn.dataset.lang);
+            applyLang(btn.dataset.lang);
+        });
     });
 
-    const savedLang = localStorage.getItem('krip_lang') || 'pl';
-    applyLang(savedLang);
+    const detectedLang = (navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en';
+    const initialLang = localStorage.getItem('krip_lang') || detectedLang;
+    applyLang(initialLang);
 
     // 8. Photo Lightbox
     const trigger = document.getElementById('snow-photo-trigger');
@@ -384,62 +428,389 @@
         });
     }
 
-    // 9. Festive Snow Drawing Pad with stamps & PNG export
+    // 9. Hot Cocoa Counter
+    const cocoaCountEl = document.getElementById('cocoa-count');
+    const cocoaBtn = document.getElementById('cocoa-btn');
+    if (cocoaCountEl && cocoaBtn) {
+        let cups = parseInt(localStorage.getItem('krip_cocoa') || '3', 10) || 3;
+        cocoaCountEl.textContent = String(cups);
+        cocoaBtn.addEventListener('click', () => {
+            cups += 1;
+            localStorage.setItem('krip_cocoa', String(cups));
+            cocoaCountEl.textContent = String(cups);
+        });
+    }
+
+    // 10. Ultra-Realistic Heightmap 3D Snow Pad
     const pad = document.getElementById('snow-pad');
     if (pad) {
-        const pctx = pad.getContext('2d');
-        const cell = 6;
-        let drawing = false;
-        let brush = 'snow';
+        const W = pad.width;
+        const H = pad.height;
+        const ctx = pad.getContext('2d');
+        const imgData = ctx.createImageData(W, H);
+        const px = imgData.data;
 
-        function clearPad() {
-            pctx.fillStyle = '#eef4fa';
-            pctx.fillRect(0, 0, pad.width, pad.height);
-            pctx.fillStyle = '#b6c8dc';
-            pctx.font = 'bold 14px Courier New, monospace';
-            pctx.fillText('KRIPUSEK.TOP ❄️', 16, 26);
+        const heightMap = new Float32Array(W * H);
+        const grain = new Float32Array(W * H);
+        const sparkle = new Float32Array(W * H);
+        let items = []; // { x, y, icon }
+        const undoStack = [];
+
+        let tool = 'stick';
+        let drawing = false;
+        let prevX = 0, prevY = 0;
+        let bootDist = 0;
+        let bootLeft = true;
+        let crunchOn = false;
+        let audioCtx = null;
+        let lastCrunch = 0;
+
+        // Deterministic smooth pseudo-noise for realistic powder drifts & crystalline grain
+        function hash2(x, y) {
+            const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+            return n - Math.floor(n);
         }
-        clearPad();
+
+        function initSnowSurface() {
+            items = [];
+            undoStack.length = 0;
+            for (let y = 0; y < H; y++) {
+                for (let x = 0; x < W; x++) {
+                    const i = y * W + x;
+                    // Gentle wind drifts + micro-texture
+                    const drift = Math.sin(x * 0.025 + y * 0.015) * 0.65 + Math.cos(x * 0.01 - y * 0.03) * 0.45;
+                    const fine = (hash2(x, y) - 0.5) * 0.55;
+                    heightMap[i] = drift + fine * 0.35;
+                    grain[i] = fine;
+                    sparkle[i] = hash2(x * 1.7, y * 2.3) > 0.996 ? 1.0 : 0.0;
+                }
+            }
+            renderSnow();
+        }
+
+        function pushUndo() {
+            if (undoStack.length >= 15) undoStack.shift();
+            undoStack.push({
+                h: new Float32Array(heightMap),
+                items: items.slice()
+            });
+        }
+
+        function playCrunch(strength) {
+            if (!crunchOn) return;
+            const now = performance.now();
+            if (now - lastCrunch < 70) return;
+            lastCrunch = now;
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const dur = 0.055;
+            const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < ch.length; i++) {
+                ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ch.length * 0.4));
+            }
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1400 + Math.random() * 700;
+            filter.Q.value = 1.4;
+            const gain = audioCtx.createGain();
+            gain.gain.value = Math.min(0.06, 0.025 * strength);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            src.start();
+        }
+
+        // Carve a depression + raise displaced snow rim around edges
+        function carveDisk(cx, cy, radius, depth, rimBoost) {
+            const rMax = Math.ceil(radius * 1.55);
+            const xMin = Math.max(0, Math.floor(cx - rMax));
+            const xMax = Math.min(W - 1, Math.ceil(cx + rMax));
+            const yMin = Math.max(0, Math.floor(cy - rMax));
+            const yMax = Math.min(H - 1, Math.ceil(cy + rMax));
+
+            for (let y = yMin; y <= yMax; y++) {
+                for (let x = xMin; x <= xMax; x++) {
+                    const dx = x - cx;
+                    const dy = y - cy;
+                    const d = Math.hypot(dx, dy);
+                    const idx = y * W + x;
+                    if (d < radius) {
+                        const t = d / radius;
+                        const falloff = 0.5 * (Math.cos(t * Math.PI) + 1);
+                        const micro = 1 + grain[idx] * 0.35;
+                        heightMap[idx] = Math.max(-14, heightMap[idx] - depth * falloff * micro);
+                    } else if (d < radius * 1.55 && rimBoost > 0) {
+                        const rt = (d - radius) / (radius * 0.55);
+                        const rim = Math.sin(rt * Math.PI);
+                        heightMap[idx] = Math.min(8, heightMap[idx] + rimBoost * rim * (0.8 + grain[idx] * 0.4));
+                    }
+                }
+            }
+        }
+
+        // Carve rotated realistic bootprint with sole + heel + tread ribs
+        function carveBoot(cx, cy, angle, isLeft) {
+            const cos = Math.cos(angle);
+            const sin = Math.sin(angle);
+            const lat = isLeft ? -7 : 7;
+            const bx = cx - sin * lat;
+            const by = cy + cos * lat;
+
+            const halfL = 11;
+            const halfW = 6;
+            const bound = 16;
+            const xMin = Math.max(0, Math.floor(bx - bound));
+            const xMax = Math.min(W - 1, Math.ceil(bx + bound));
+            const yMin = Math.max(0, Math.floor(by - bound));
+            const yMax = Math.min(H - 1, Math.ceil(by + bound));
+
+            for (let y = yMin; y <= yMax; y++) {
+                for (let x = xMin; x <= xMax; x++) {
+                    const dx = x - bx;
+                    const dy = y - by;
+                    // Local boot coords: u along forward direction, v sideways
+                    const u = dx * cos + dy * sin;
+                    const v = -dx * sin + dy * cos;
+
+                    // Sole silhouette (narrower arch in middle)
+                    const archNarrow = (u > -3 && u < 2) ? 0.78 : 1.0;
+                    const normU = u / halfL;
+                    const normV = v / (halfW * archNarrow);
+                    const dist = Math.hypot(normU, normV);
+                    const idx = y * W + x;
+
+                    if (dist < 1.0) {
+                        const edge = Math.min(1, (1.0 - dist) * 3.2);
+                        // Tread ribs across the sole
+                        const tread = (u > -2 && u < 1) ? 0.55 : (0.85 + 0.15 * Math.sin(u * 2.2));
+                        heightMap[idx] = Math.max(-14, heightMap[idx] - 5.2 * edge * tread);
+                    } else if (dist < 1.38) {
+                        const rt = (dist - 1.0) / 0.38;
+                        const rim = Math.sin(rt * Math.PI);
+                        heightMap[idx] = Math.min(8, heightMap[idx] + 1.35 * rim);
+                    }
+                }
+            }
+        }
+
+        function splashSnowball(cx, cy) {
+            carveDisk(cx, cy, 13, 6.5, 2.2);
+            for (let k = 0; k < 14; k++) {
+                const a = Math.random() * Math.PI * 2;
+                const dist = 14 + Math.random() * 20;
+                const sx = cx + Math.cos(a) * dist;
+                const sy = cy + Math.sin(a) * dist;
+                const r = 1.8 + Math.random() * 2.5;
+                // Tiny snow clumps splattered around crater
+                const xMin = Math.max(0, Math.floor(sx - r));
+                const xMax = Math.min(W - 1, Math.ceil(sx + r));
+                const yMin = Math.max(0, Math.floor(sy - r));
+                const yMax = Math.min(H - 1, Math.ceil(sy + r));
+                for (let y = yMin; y <= yMax; y++) {
+                    for (let x = xMin; x <= xMax; x++) {
+                        const d = Math.hypot(x - sx, y - sy);
+                        if (d < r) {
+                            const idx = y * W + x;
+                            heightMap[idx] = Math.min(8, heightMap[idx] + (1 - d / r) * 2.2);
+                        }
+                    }
+                }
+            }
+        }
+
+        function renderSnow() {
+            // Virtual winter sun from top-left
+            const lx = -0.58;
+            const ly = -0.62;
+            const lz = 0.53;
+
+            let p = 0;
+            for (let y = 0; y < H; y++) {
+                for (let x = 0; x < W; x++) {
+                    const i = y * W + x;
+                    const hC = heightMap[i];
+                    const hL = x > 0 ? heightMap[i - 1] : hC;
+                    const hR = x < W - 1 ? heightMap[i + 1] : hC;
+                    const hT = y > 0 ? heightMap[i - W] : hC;
+                    const hB = y < H - 1 ? heightMap[i + W] : hC;
+
+                    const dzdx = (hR - hL) * 1.45;
+                    const dzdy = (hB - hT) * 1.45;
+                    const invLen = 1 / Math.hypot(dzdx, dzdy, 1.0);
+                    const nx = -dzdx * invLen;
+                    const ny = -dzdy * invLen;
+                    const nz = invLen;
+
+                    // Diffuse + specular glint
+                    const diff = Math.max(0, nx * lx + ny * ly + nz * lz);
+                    const depthAO = Math.max(0.42, Math.min(1.06, 1.0 + hC * 0.045));
+
+                    // Warm sunlit highlights vs cool winter-blue shadow troughs
+                    const light = (0.34 + 0.68 * diff) * depthAO;
+                    const shadowTint = Math.max(0, 1.0 - light);
+
+                    let r = 246 * light - 34 * shadowTint + grain[i] * 8;
+                    let g = 250 * light - 14 * shadowTint + grain[i] * 8;
+                    let b = 255 * light + 18 * shadowTint + grain[i] * 7;
+
+                    if (sparkle[i] > 0 && diff > 0.45 && hC > -2) {
+                        r = 255; g = 255; b = 255;
+                    }
+
+                    px[p]     = r < 0 ? 0 : (r > 255 ? 255 : r);
+                    px[p + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+                    px[p + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+                    px[p + 3] = 255;
+                    p += 4;
+                }
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+
+            // Overlay any festive ornaments / trees gently nestled into snow
+            for (const it of items) {
+                ctx.font = '20px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(it.icon, it.x, it.y);
+            }
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+        }
+
+        function getCoords(ev) {
+            const rect = pad.getBoundingClientRect();
+            return {
+                x: (ev.clientX - rect.left) * (W / rect.width),
+                y: (ev.clientY - rect.top) * (H / rect.height)
+            };
+        }
+
+        function strokeStick(x0, y0, x1, y1) {
+            const dx = x1 - x0;
+            const dy = y1 - y0;
+            const dist = Math.hypot(dx, dy);
+            const steps = Math.max(1, Math.ceil(dist / 2));
+            for (let s = 0; s <= steps; s++) {
+                const t = s / steps;
+                carveDisk(x0 + dx * t, y0 + dy * t, 4.8, 1.75, 0.55);
+            }
+        }
+
+        pad.addEventListener('pointerdown', (e) => {
+            pushUndo();
+            const pt = getCoords(e);
+            prevX = pt.x;
+            prevY = pt.y;
+            bootDist = 0;
+
+            if (tool === 'stick') {
+                drawing = true;
+                pad.setPointerCapture(e.pointerId);
+                carveDisk(pt.x, pt.y, 4.8, 2.1, 0.65);
+                playCrunch(0.8);
+                renderSnow();
+            } else if (tool === 'boot') {
+                drawing = true;
+                pad.setPointerCapture(e.pointerId);
+                carveBoot(pt.x, pt.y, -Math.PI / 2, bootLeft);
+                bootLeft = !bootLeft;
+                playCrunch(1.2);
+                renderSnow();
+            } else if (tool === 'ball') {
+                splashSnowball(pt.x, pt.y);
+                playCrunch(1.6);
+                renderSnow();
+            } else {
+                // Festive ornament / tree stamp with real snow depression underneath
+                carveDisk(pt.x, pt.y + 3, 9, 3.2, 0.9);
+                const icon = tool === 'red' ? '🔴' : tool === 'tree' ? '🎄' : '⭐';
+                items.push({ x: pt.x, y: pt.y, icon });
+                playCrunch(0.7);
+                renderSnow();
+            }
+        });
+
+        pad.addEventListener('pointermove', (e) => {
+            if (!drawing) return;
+            const pt = getCoords(e);
+            const dx = pt.x - prevX;
+            const dy = pt.y - prevY;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 1.2) return;
+
+            if (tool === 'stick') {
+                strokeStick(prevX, prevY, pt.x, pt.y);
+                prevX = pt.x;
+                prevY = pt.y;
+                playCrunch(0.9);
+                renderSnow();
+            } else if (tool === 'boot') {
+                bootDist += dist;
+                if (bootDist >= 16) {
+                    const angle = Math.atan2(dy, dx);
+                    carveBoot(pt.x, pt.y, angle, bootLeft);
+                    bootLeft = !bootLeft;
+                    bootDist = 0;
+                    playCrunch(1.2);
+                    renderSnow();
+                }
+                prevX = pt.x;
+                prevY = pt.y;
+            }
+        });
+
+        const stopDraw = () => { drawing = false; };
+        pad.addEventListener('pointerup', stopDraw);
+        pad.addEventListener('pointercancel', stopDraw);
 
         document.querySelectorAll('.stamp-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                brush = btn.dataset.stamp;
+                tool = btn.dataset.stamp;
                 document.querySelectorAll('.stamp-btn').forEach(b => b.classList.toggle('active', b === btn));
             });
         });
 
-        function drawAt(ev, isDown) {
-            const rect = pad.getBoundingClientRect();
-            const scaleX = pad.width / rect.width;
-            const scaleY = pad.height / rect.height;
-            const px = (ev.clientX - rect.left) * scaleX;
-            const py = (ev.clientY - rect.top) * scaleY;
-
-            if (brush === 'snow') {
-                const x = Math.floor(px / cell) * cell;
-                const y = Math.floor(py / cell) * cell;
-                pctx.fillStyle = '#94adc8';
-                pctx.fillRect(x, y, cell, cell);
-                pctx.fillStyle = '#6b85a3';
-                pctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-            } else if (isDown) {
-                pctx.font = '20px sans-serif';
-                pctx.textAlign = 'center';
-                pctx.textBaseline = 'middle';
-                const icon = brush === 'red' ? '🔴' : brush === 'tree' ? '🎄' : '⭐';
-                pctx.fillText(icon, px, py);
-                pctx.textAlign = 'left';
-                pctx.textBaseline = 'alphabetic';
-            }
+        const dustBtn = document.getElementById('snow-pad-dust');
+        if (dustBtn) {
+            dustBtn.addEventListener('click', () => {
+                pushUndo();
+                for (let i = 0; i < heightMap.length; i++) {
+                    if (heightMap[i] < 0) heightMap[i] *= 0.62;
+                    else heightMap[i] *= 0.8;
+                    heightMap[i] += (Math.random() - 0.35) * 0.4;
+                }
+                renderSnow();
+            });
         }
 
-        pad.addEventListener('pointerdown', (e) => { drawing = true; pad.setPointerCapture(e.pointerId); drawAt(e, true); });
-        pad.addEventListener('pointermove', (e) => { if (drawing && brush === 'snow') drawAt(e, false); });
-        pad.addEventListener('pointerup', () => { drawing = false; });
-        pad.addEventListener('pointercancel', () => { drawing = false; });
+        const undoBtn = document.getElementById('snow-pad-undo');
+        if (undoBtn) {
+            undoBtn.addEventListener('click', () => {
+                const snap = undoStack.pop();
+                if (!snap) return;
+                heightMap.set(snap.h);
+                items = snap.items;
+                renderSnow();
+            });
+        }
 
         const clearBtn = document.getElementById('snow-pad-clear');
-        if (clearBtn) clearBtn.addEventListener('click', clearPad);
+        if (clearBtn) clearBtn.addEventListener('click', initSnowSurface);
+
+        const soundBtn = document.getElementById('snow-pad-sound');
+        if (soundBtn) {
+            soundBtn.addEventListener('click', () => {
+                crunchOn = !crunchOn;
+                soundBtn.classList.toggle('active', crunchOn);
+            });
+        }
 
         const saveBtn = document.getElementById('snow-pad-save');
         if (saveBtn) {
@@ -450,5 +821,7 @@
                 a.click();
             });
         }
+
+        initSnowSurface();
     }
 })();

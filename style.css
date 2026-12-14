@@ -36,6 +36,24 @@
     --xmas-red-soft: #451a1a;
 }
 
+[data-theme="xmas"] {
+    --bg: #13251e;
+    --paper: #1a3128;
+    --card: #223d32;
+    --ink: #f4efe6;
+    --muted: #b7c9bf;
+    --border: #c8a253;
+    --blue: #eab308;
+    --blue-soft: #3a3216;
+    --rose: #fca5a5;
+    --rose-soft: #4c1d1d;
+    --green: #86efac;
+    --green-soft: #143325;
+    --amber-soft: #453414;
+    --xmas-red: #fca5a5;
+    --xmas-red-soft: #5c1f1f;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -201,6 +219,18 @@ body {
 .hud-btn.active {
     background: var(--ink);
     color: var(--paper);
+}
+
+.hud-select {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    padding: 4px 8px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--border);
 }
 
 .top-nav {
@@ -457,13 +487,15 @@ body {
 
 #snow-pad {
     width: 100%;
-    max-width: 560px;
-    height: 170px;
-    background: #eef4fa;
+    max-width: 680px;
+    aspect-ratio: 420 / 180;
+    height: auto;
+    background: #dce7f3;
     border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--border);
+    box-shadow: 4px 4px 0 var(--border);
     cursor: crosshair;
     touch-action: none;
+    display: block;
 }
 
 .snow-pad-controls {

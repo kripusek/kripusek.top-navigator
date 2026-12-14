@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=9">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>Hardware â€” kripusek.top</title>
 </head>
@@ -26,7 +26,12 @@
                     <button id="lights-toggle" class="hud-btn active" type="button" title="Toggle lights">??</button>
                     <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
                     <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
-                    <button id="theme-toggle" class="hud-btn" type="button" title="Toggle theme">??</button>
+                    <select id="theme-select" class="hud-select" aria-label="Theme">
+                        <option value="auto" data-i18n="theme_auto">??? Auto</option>
+                        <option value="light" data-i18n="theme_light">?? Jasny</option>
+                        <option value="dark" data-i18n="theme_dark">?? Ciemny</option>
+                        <option value="xmas" data-i18n="theme_xmas">?? Œwi¹teczny</option>
+                    </select>
                 </div>
             </div>
             <nav class="top-nav">
@@ -85,6 +90,6 @@
         </footer>
     </div>
 
-    <script src="site.js?v=7"></script>
+    <script src="site.js?v=9"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=9">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
@@ -34,7 +34,12 @@
                     <button id="jingle-btn" class="hud-btn" type="button" title="Play 8-bit Jingle Bells">🔔</button>
                     <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
                     <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
-                    <button id="theme-toggle" class="hud-btn" type="button" title="Toggle theme">🌙</button>
+                    <select id="theme-select" class="hud-select" aria-label="Theme">
+                        <option value="auto" data-i18n="theme_auto">🖥️ Auto</option>
+                        <option value="light" data-i18n="theme_light">☀️ Jasny</option>
+                        <option value="dark" data-i18n="theme_dark">🌙 Ciemny</option>
+                        <option value="xmas" data-i18n="theme_xmas">🎄 Świąteczny</option>
+                    </select>
                 </div>
             </div>
             <nav class="top-nav">
@@ -98,20 +103,27 @@
 
         <section class="panel">
             <h2 class="panel-title">
-                <span data-i18n="snowpad_title">świąteczne rysowanie w śniegu</span>
-                <span class="tag blue" data-i18n="snowpad_tag">mini zabawa</span>
+                <span data-i18n="snowpad_title">symulator rysowania w śniegu</span>
+                <span class="tag blue" data-i18n="snowpad_tag">3D normal-mapping</span>
             </h2>
             <div class="snow-pad-wrap">
-                <canvas id="snow-pad" width="560" height="170"></canvas>
+                <canvas id="snow-pad" width="420" height="180"></canvas>
                 <div class="snow-pad-controls">
-                    <button class="hud-btn stamp-btn active" data-stamp="snow" type="button" data-i18n="stamp_snow">❄️ Ślad</button>
+                    <button class="hud-btn stamp-btn active" data-stamp="stick" type="button" data-i18n="stamp_stick">✏️ Patyk</button>
+                    <button class="hud-btn stamp-btn" data-stamp="boot" type="button" data-i18n="stamp_boot">👣 Buty</button>
+                    <button class="hud-btn stamp-btn" data-stamp="ball" type="button" data-i18n="stamp_ball">❄️ Śnieżka</button>
                     <button class="hud-btn stamp-btn" data-stamp="red" type="button" data-i18n="stamp_red">🔴 Bombka</button>
                     <button class="hud-btn stamp-btn" data-stamp="tree" type="button" data-i18n="stamp_tree">🌲 Choinka</button>
                     <button class="hud-btn stamp-btn" data-stamp="star" type="button" data-i18n="stamp_star">⭐ Gwiazdka</button>
-                    <button id="snow-pad-clear" class="hud-btn" type="button" data-i18n="snowpad_clear">wyczyść śnieg</button>
-                    <button id="snow-pad-save" class="hud-btn" type="button" data-i18n="snowpad_save">zapisz PNG</button>
                 </div>
-                <span class="snow-pad-controls" data-i18n="snowpad_hint">Kliknij i przeciągnij po śniegu albo postaw bombkę/choinkę.</span>
+                <div class="snow-pad-controls">
+                    <button id="snow-pad-dust" class="hud-btn" type="button" data-i18n="snowpad_dust">🌨️ Przyprósz</button>
+                    <button id="snow-pad-undo" class="hud-btn" type="button" data-i18n="snowpad_undo">↩️ Cofnij</button>
+                    <button id="snow-pad-clear" class="hud-btn" type="button" data-i18n="snowpad_clear">🔄 Świeży puch</button>
+                    <button id="snow-pad-sound" class="hud-btn" type="button" data-i18n="snowpad_sound">🔊 Chrup</button>
+                    <button id="snow-pad-save" class="hud-btn" type="button" data-i18n="snowpad_save">💾 Zapisz PNG</button>
+                </div>
+                <span class="snow-pad-controls" data-i18n="snowpad_hint">Przeciągnij patykiem, przejdź się zostawiając ślady butów albo rzuć śnieżką! Cienie i zwałki śniegu liczą się na żywo.</span>
             </div>
         </section>
 
@@ -168,6 +180,11 @@
                 <a class="badge-88x31" href="https://narwik.edu.pl" target="_blank" rel="noopener" style="background:#dcfce7;color:#15803d;">NARWIK<br>.EDU.PL</a>
             </div>
             <p style="margin-top:12px;">
+                <span data-i18n="cocoa_label">☕ Kubki gorącej czekolady:</span>
+                <strong id="cocoa-count">3</strong>
+                <button id="cocoa-btn" class="hud-btn" type="button" data-i18n="cocoa_btn">+1 dolej</button>
+            </p>
+            <p style="margin-top:10px;">
                 kripusek.top • <a href="https://bio.kripusek.top">bio</a> • <a href="https://webos.kripusek.top">webos</a> • <a href="https://nasa.kripusek.top">nasa</a>
             </p>
         </footer>
@@ -177,7 +194,7 @@
         <img src="images/snow-pitch.jpg" alt="kripusek.top written in snow full view">
     </div>
 
-    <script src="site.js?v=8"></script>
+    <script src="site.js?v=9"></script>
     <script>
         (function () {
             const API = 'https://guestbook.kripusek.top/api/guestbook';
