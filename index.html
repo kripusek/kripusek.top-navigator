@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=11">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
@@ -44,6 +44,7 @@
             </div>
             <nav class="top-nav">
                 <a class="active" href="index.html" data-i18n="nav_home">[start]</a>
+                <a href="games.html" data-i18n="nav_arcade">[gry]</a>
                 <a href="hardware.html" data-i18n="nav_hw">[hardware]</a>
                 <a href="software.html" data-i18n="nav_sw">[software]</a>
                 <a href="blog.html" data-i18n="nav_blog">[blog]</a>
@@ -51,6 +52,8 @@
                 <a href="https://github.com/kripusek" target="_blank" rel="noopener" data-i18n="nav_gh">[github ↗]</a>
             </nav>
         </header>
+
+        <section id="live-presence-root" data-presence-mode="full"></section>
 
         <section class="panel">
             <h2 class="panel-title">
@@ -86,6 +89,35 @@
                     <figcaption class="snow-caption" data-i18n="snow_caption">kliknij, żeby powiększyć zdjęcie</figcaption>
                 </figure>
             </div>
+
+            <div class="arcade-feature-card">
+                <div class="arcade-feature-body">
+                    <div class="arcade-feature-head">
+                        <h3>🎮 <span data-i18n="arcade_card_title">Zimowy Salon Gier &amp; Clicker</span></h3>
+                        <span class="tag xmas" data-i18n="arcade_card_tag">na żywo multiplayer</span>
+                    </div>
+                    <p data-i18n="arcade_card_desc">
+                        Zagraj w kliker Zimowego Warsztatu albo zmierz się ze znajomymi na żywo: Bitwa na śnieżki, Świąteczne 4 w rzędzie, Świąteczne Memory i Zimowe Kalambury!
+                    </p>
+                </div>
+                <a class="btn-link arcade-cta" href="games.html" data-i18n="arcade_card_cta">Otwórz salon gier →</a>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">
+                <span data-i18n="tree_title">wspólna choinka na żywo</span>
+                <span class="tag green" data-i18n="tree_tag">sync dla wszystkich</span>
+            </h2>
+            <div id="live-tree-root"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">
+                <span data-i18n="hearth_title">kominek i chór dzwonków</span>
+                <span class="tag xmas" data-i18n="hearth_tag">na żywo + Web Audio</span>
+            </h2>
+            <div id="live-hearth-root"></div>
         </section>
 
         <section class="panel">
@@ -122,7 +154,7 @@
             <ul class="logbook-list">
                 <li>
                     <span class="log-date">2026-12-14</span>
-                    <span data-i18n="log_1">Świąteczna aktualizacja: odliczanie do Wigilii, lampki, dżingiel, stemple w śniegu i powiększanie zdjęcia.</span>
+                    <span data-i18n="log_1">Realistyczne rysowanie w śniegu 3D (heightmap + cieniowanie), auto-wykrywanie motywu i tryb świąteczny.</span>
                 </li>
                 <li>
                     <span class="log-date">2026-10-31</span>
@@ -138,7 +170,10 @@
         <section class="panel">
             <h2 class="panel-title">
                 <span data-i18n="gb_title">księga gości</span>
-                <span class="tag rose" data-i18n="gb_tag">srvcs2</span>
+                <span class="gb-title-tags">
+                    <span class="tag green" data-i18n="gb_live_badge">na żywo</span>
+                    <span class="tag rose" data-i18n="gb_tag">srvcs2</span>
+                </span>
             </h2>
             <p style="margin-top:0; font-size:13.5px; color:var(--muted);" data-i18n="gb_desc">
                 Zostaw świąteczne życzenia albo ślad w publicznej księdze gości — bez logowania.
@@ -172,7 +207,7 @@
                 <button id="cocoa-btn" class="hud-btn" type="button" data-i18n="cocoa_btn">+1 dolej</button>
             </p>
             <p style="margin-top:10px;">
-                kripusek.top • <a href="https://bio.kripusek.top">bio</a> • <a href="https://webos.kripusek.top">webos</a> • <a href="https://nasa.kripusek.top">nasa</a>
+                kripusek.top • <a href="games.html" data-i18n="nav_arcade">[gry]</a> • <a href="https://bio.kripusek.top">bio</a> • <a href="https://webos.kripusek.top">webos</a> • <a href="https://nasa.kripusek.top">nasa</a>
             </p>
         </footer>
     </div>
@@ -181,7 +216,8 @@
         <img src="images/snow-pitch.jpg" alt="kripusek.top written in snow full view">
     </div>
 
-    <script src="site.js?v=10"></script>
+    <script src="site.js?v=11"></script>
+    <script src="live.js?v=11"></script>
     <script>
         (function () {
             const API = 'https://guestbook.kripusek.top/api/guestbook';
@@ -194,6 +230,9 @@
 
             const savedNick = localStorage.getItem('krip_gb_nick');
             if (savedNick) nameInput.value = savedNick;
+
+            let currentEntries = [];
+            const seenIds = new Set();
 
             msgInput.addEventListener('input', () => {
                 charsEl.textContent = `${msgInput.value.length} / 280`;
@@ -221,15 +260,45 @@
                 `).join('');
             }
 
+            function setEntries(entries) {
+                currentEntries = Array.isArray(entries) ? entries.slice(0, 50) : [];
+                seenIds.clear();
+                currentEntries.forEach(e => {
+                    if (e && e.id != null) seenIds.add(String(e.id));
+                });
+                render(currentEntries);
+            }
+
+            function prependEntry(entry) {
+                if (!entry || entry.id == null) return;
+                const key = String(entry.id);
+                if (seenIds.has(key)) return;
+                seenIds.add(key);
+                currentEntries = [entry, ...currentEntries].slice(0, 50);
+                render(currentEntries);
+            }
+
             async function loadEntries() {
                 try {
                     const res = await fetch(API, { cache: 'no-store' });
                     if (!res.ok) throw new Error('HTTP ' + res.status);
-                    render(await res.json());
+                    setEntries(await res.json());
                 } catch (err) {
                     listEl.innerHTML = `<li class="gb-entry">${esc(window.kripGetText('gb_net_err'))}</li>`;
                 }
             }
+
+            if (window.kripLive && typeof window.kripLive.on === 'function') {
+                window.kripLive.on('gb_entry', (payload) => {
+                    if (payload && payload.entry) {
+                        prependEntry(payload.entry);
+                    }
+                });
+            }
+
+            window.addEventListener('krip:langchange', () => {
+                if (!currentEntries.length) render(currentEntries);
+            });
 
             form.addEventListener('submit', async function (ev) {
                 ev.preventDefault();
@@ -238,6 +307,10 @@
                 if (!name || !message) return;
 
                 localStorage.setItem('krip_gb_nick', name);
+                if (window.kripLive && typeof window.kripLive.setNick === 'function') {
+                    window.kripLive.setNick(name.slice(0, 20));
+                }
+
                 statusEl.textContent = window.kripGetText('gb_sending');
                 try {
                     const res = await fetch(API, {
@@ -253,7 +326,11 @@
                     msgInput.value = '';
                     charsEl.textContent = '0 / 280';
                     statusEl.textContent = window.kripGetText('gb_sent');
-                    loadEntries();
+                    if (data && data.id != null) {
+                        prependEntry(data);
+                    } else {
+                        loadEntries();
+                    }
                 } catch (err) {
                     statusEl.textContent = window.kripGetText('gb_net_err');
                 }

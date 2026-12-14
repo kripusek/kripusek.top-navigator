@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="games.css?v=11">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <title>Arcade — kripusek.top</title>
+</head>
+<body>
+    <canvas id="bg-snow" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;"></canvas>
+
+    <div class="page">
+        <div class="lights-bar" aria-hidden="true">
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+            <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
+        </div>
+
+        <header class="site-header">
+            <div class="header-top">
+                <div class="logo-wrap">
+                    <a class="logo-box" href="index.html">Kripusek.top</a>
+                    <span class="xmas-pill" id="xmas-countdown">🎄 ...</span>
+                </div>
+                <div class="hud-meta">
+                    <span class="hit-counter" title="Total visits to kripusek.top">
+                        <span data-i18n="visits_label">ODWIEDZINY:</span>
+                        <span id="hit-count">000000</span>
+                    </span>
+                    <button id="snow-toggle" class="hud-btn active" type="button" title="Toggle snow">❄️</button>
+                    <button id="lights-toggle" class="hud-btn active" type="button" title="Toggle lights">🎄</button>
+                    <button id="jingle-btn" class="hud-btn" type="button" title="Play 8-bit Jingle Bells">🔔</button>
+                    <button class="hud-btn lang-btn active" data-lang="pl" type="button">PL</button>
+                    <button class="hud-btn lang-btn" data-lang="en" type="button">EN</button>
+                    <select id="theme-select" class="hud-select" aria-label="Theme">
+                        <option value="auto" data-i18n="theme_auto">🖥️ Auto</option>
+                        <option value="light" data-i18n="theme_light">☀️ Jasny</option>
+                        <option value="dark" data-i18n="theme_dark">🌙 Ciemny</option>
+                        <option value="xmas" data-i18n="theme_xmas">🎄 Świąteczny</option>
+                    </select>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <a href="index.html" data-i18n="nav_home">[start]</a>
+                <a class="active" href="games.html" data-i18n="nav_arcade">[gry]</a>
+                <a href="hardware.html" data-i18n="nav_hw">[hardware]</a>
+                <a href="software.html" data-i18n="nav_sw">[software]</a>
+                <a href="blog.html" data-i18n="nav_blog">[blog]</a>
+                <a href="other.html" data-i18n="nav_other">[inne]</a>
+                <a href="https://github.com/kripusek" target="_blank" rel="noopener" data-i18n="nav_gh">[github ↗]</a>
+            </nav>
+        </header>
+
+        <div id="live-presence-root" data-presence-mode="compact"></div>
+
+        <div class="arcade-mode-bar" role="tablist" aria-label="Arcade sections">
+            <button id="tab-all" class="hud-btn arcade-tab active" data-arcade-mode="all" type="button" data-i18n="arcade_tab_all">🎮 Wszystko</button>
+            <button id="tab-clicker" class="hud-btn arcade-tab" data-arcade-mode="clicker" type="button" data-i18n="arcade_tab_clicker">❄️ Warsztat Clicker</button>
+            <button id="tab-multiplayer" class="hud-btn arcade-tab" data-arcade-mode="multiplayer" type="button" data-i18n="arcade_tab_multi">🕹️ Gry Multiplayer</button>
+        </div>
+
+        <!-- Winter Workshop Clicker -->
+        <section id="clicker-section" class="panel">
+            <h2 class="panel-title">
+                <span data-i18n="clicker_title">zimowy warsztat clicker</span>
+                <span class="tag xmas" data-i18n="clicker_tag">solo + ranking live</span>
+            </h2>
+
+            <div class="clicker-layout">
+                <div class="clicker-stage">
+                    <div class="clicker-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label" data-i18n="clicker_cookies_lbl">Śnieżynki / Ciastka</span>
+                            <strong class="stat-val" id="clicker-score">0</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label" data-i18n="clicker_cps_lbl">Na sekundę</span>
+                            <strong class="stat-val" id="clicker-cps">0 /s</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label" data-i18n="clicker_cpc_lbl">Na klik</span>
+                            <strong class="stat-val" id="clicker-cpc">1</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label" data-i18n="clicker_combo_lbl">Kombo</span>
+                            <strong class="stat-val combo-pill" id="clicker-combo">1.0x</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label" data-i18n="clicker_stars_lbl">Gwiazdy przesilenia</span>
+                            <strong class="stat-val" id="clicker-stars">⭐ 0 (+0%)</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label" data-i18n="clicker_lifetime_lbl">Łącznie w karierze</span>
+                            <strong class="stat-val" id="clicker-lifetime">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="clicker-arena" id="clicker-arena">
+                        <button id="clicker-main-btn" class="clicker-main-btn" type="button">
+                            <span class="clicker-btn-emoji">❄️☕</span>
+                            <span class="clicker-btn-text" data-i18n="clicker_btn_label">Piecz i pakuj!</span>
+                        </button>
+                        <div id="clicker-float-layer" class="clicker-float-layer" aria-hidden="true"></div>
+                        <div id="clicker-golden-slot" class="clicker-golden-slot"></div>
+                    </div>
+
+                    <div class="clicker-prestige-box">
+                        <div class="prestige-info">
+                            <strong data-i18n="clicker_prestige_title">✨ Prestiż Przesilenia</strong>
+                            <p id="clicker-prestige-desc" data-i18n="clicker_prestige_desc">Wymaga 25 000 w tej serii. Resetuje ulepszenia na stałe +25% za każdą ⭐ gwiazdkę (ranking życiowy zostaje!).</p>
+                            <div class="prestige-progress-wrap">
+                                <div id="clicker-prestige-bar" class="prestige-progress-bar"></div>
+                            </div>
+                            <span id="clicker-prestige-progress-text" class="prestige-progress-text">0 / 25 000</span>
+                        </div>
+                        <button id="clicker-prestige-btn" class="arcade-btn" type="button" disabled data-i18n="clicker_prestige_btn">✨ Prestiż (+1 ⭐)</button>
+                    </div>
+
+                    <div class="clicker-badges-wrap">
+                        <h3 class="sub-heading" data-i18n="clicker_badges_title">🏅 Odznaki warsztatu</h3>
+                        <div id="clicker-badges" class="badges-grid"></div>
+                    </div>
+                </div>
+
+                <div class="clicker-shop-col">
+                    <h3 class="sub-heading" data-i18n="clicker_upgrades_title">🛠️ Ulepszenia warsztatu</h3>
+                    <div id="clicker-upgrades" class="upgrades-list"></div>
+
+                    <div class="clicker-lb-box">
+                        <div class="lb-head">
+                            <h3 class="sub-heading" data-i18n="clicker_lb_title">🏆 Ranking na żywo</h3>
+                            <div class="lb-actions">
+                                <button id="clicker-sync-btn" class="hud-btn" type="button" data-i18n="clicker_sync_btn">📤 Wyślij wynik</button>
+                            </div>
+                        </div>
+                        <div id="clicker-sync-status" class="lb-status"></div>
+                        <ol id="clicker-leaderboard" class="lb-list"></ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multiplayer Arcade -->
+        <section id="multiplayer-section" class="panel">
+            <h2 class="panel-title">
+                <span data-i18n="arcade_title">salon gier multiplayer</span>
+                <span class="tag blue" id="arcade-ws-badge" data-i18n="arcade_connecting">łączenie...</span>
+            </h2>
+
+            <!-- Unified Lobby -->
+            <div id="arcade-lobby">
+                <div id="game-picker" class="game-picker"></div>
+
+                <div class="lobby-actions">
+                    <button id="btn-quick-play" class="arcade-btn primary" type="button" data-i18n="btn_quick_play">⚡ Szybka gra</button>
+                    <button id="btn-create-room" class="arcade-btn" type="button" data-i18n="btn_create_room">➕ Utwórz pokój</button>
+                    <form id="join-code-form" class="join-code-form">
+                        <input id="join-code-input" class="gb-input code-input" type="text" maxlength="4" autocomplete="off" data-i18n-ph="join_code_ph" placeholder="KOD (4 zn.)">
+                        <button id="btn-join-code" class="arcade-btn" type="submit" data-i18n="btn_join_code">🔑 Dołącz</button>
+                    </form>
+                    <button id="btn-refresh-rooms" class="hud-btn" type="button" data-i18n="btn_refresh_rooms">🔄 Odśwież</button>
+                </div>
+
+                <div id="lobby-notice" class="arcade-notice" role="status" aria-live="polite"></div>
+
+                <div class="open-rooms-wrap">
+                    <h3 class="sub-heading" data-i18n="open_rooms_title">🚪 Otwarte pokoje</h3>
+                    <div id="open-rooms-list" class="open-rooms-list"></div>
+                </div>
+            </div>
+
+            <!-- Active Room Stage -->
+            <div id="arcade-room" class="hidden">
+                <div class="room-header">
+                    <div class="room-meta">
+                        <span class="room-code-pill" id="room-code-display">----</span>
+                        <strong id="room-game-display"></strong>
+                        <span class="tag" id="room-status-display"></span>
+                    </div>
+                    <div class="room-controls">
+                        <button id="btn-room-start" class="arcade-btn primary hidden" type="button" data-i18n="btn_start_match">▶ Start</button>
+                        <button id="btn-room-rematch" class="arcade-btn primary hidden" type="button" data-i18n="btn_rematch">🔁 Rewanż</button>
+                        <button id="btn-room-leave" class="arcade-btn danger" type="button" data-i18n="btn_leave_room">🚪 Wyjdź</button>
+                    </div>
+                </div>
+
+                <div id="room-players-list" class="room-players-list"></div>
+                <div id="room-banner" class="arcade-banner" role="status" aria-live="polite"></div>
+
+                <!-- Waiting View -->
+                <div id="stage-waiting" class="game-stage hidden">
+                    <div class="waiting-card">
+                        <p id="waiting-hint" data-i18n="waiting_hint">Poczekaj na graczy i naciśnij Start (host), aby rozpocząć.</p>
+                    </div>
+                </div>
+
+                <!-- Game 1: Snowball Duel -->
+                <div id="stage-snowball" class="game-stage hidden">
+                    <div class="sb-hud-bar">
+                        <div class="sb-player-hud p1" id="sb-p1-hud">🔵 P1</div>
+                        <div class="sb-timer-pill" id="sb-timer">⏱️ 90s</div>
+                        <div class="sb-player-hud p2" id="sb-p2-hud">🔴 P2</div>
+                    </div>
+                    <div class="sb-canvas-wrap">
+                        <canvas id="snowball-canvas" width="640" height="380"></canvas>
+                        <div id="sb-overlay" class="stage-overlay hidden"></div>
+                    </div>
+                    <div class="sb-controls-row">
+                        <div id="snowball-dpad" class="snowball-dpad" aria-label="Movement controls">
+                            <span></span>
+                            <button type="button" class="dpad-btn" data-dir="up" aria-label="Up">▲</button>
+                            <span></span>
+                            <button type="button" class="dpad-btn" data-dir="left" aria-label="Left">◀</button>
+                            <button type="button" class="dpad-btn dpad-center" data-dir="center" aria-label="Stop">•</button>
+                            <button type="button" class="dpad-btn" data-dir="right" aria-label="Right">▶</button>
+                            <span></span>
+                            <button type="button" class="dpad-btn" data-dir="down" aria-label="Down">▼</button>
+                            <span></span>
+                        </div>
+                        <div class="sb-action-col">
+                            <button id="snowball-throw-btn" class="arcade-btn primary sb-throw-btn" type="button" data-i18n="sb_throw_btn">❄️ Rzuć śnieżką!</button>
+                            <p class="controls-hint" data-i18n="sb_controls_hint">WASD / Strzałki: ruch • Mysz + klik lub Spacja: rzut • Telefon: D-pad + dotknij areny</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 2: Holiday 4-in-a-Row -->
+                <div id="stage-connect4" class="game-stage hidden">
+                    <div id="c4-status-bar" class="game-status-bar"></div>
+                    <div id="connect4-board" class="connect4-board" role="grid" aria-label="Holiday 4-in-a-Row"></div>
+                </div>
+
+                <!-- Game 3: Holiday Memory Duel -->
+                <div id="stage-memory" class="game-stage hidden">
+                    <div id="mem-status-bar" class="game-status-bar"></div>
+                    <div id="memory-board" class="memory-board"></div>
+                </div>
+
+                <!-- Game 4: Winter Sketch & Guess -->
+                <div id="stage-sketch" class="game-stage hidden">
+                    <div class="sk-top-bar">
+                        <span class="tag blue" id="sk-round">1 / 1</span>
+                        <div class="sk-prompt-banner" id="sk-prompt-banner">_ _ _</div>
+                        <span class="tag xmas" id="sk-timer">⏱️ 60s</span>
+                    </div>
+                    <div class="sk-main-split">
+                        <div class="sk-canvas-col">
+                            <div class="sk-canvas-wrap">
+                                <canvas id="sketch-canvas" width="600" height="360"></canvas>
+                                <div id="sk-overlay" class="stage-overlay hidden"></div>
+                            </div>
+                            <div id="sketch-tools" class="sk-tools">
+                                <div class="sk-colors" id="sk-colors"></div>
+                                <div class="sk-sizes" id="sk-sizes"></div>
+                                <button id="sk-clear-btn" class="hud-btn" type="button" data-i18n="sk_clear">🧽 Wyczyść</button>
+                            </div>
+                        </div>
+                        <div class="sk-chat-col">
+                            <div id="sketch-chat-log" class="sk-chat-log"></div>
+                            <form id="sketch-chat-form" class="sk-chat-form">
+                                <input id="sketch-chat-input" class="gb-input" type="text" maxlength="80" autocomplete="off" data-i18n-ph="sk_guess_ph" placeholder="Wpisz hasło lub czat...">
+                                <button id="sketch-chat-send" class="arcade-btn primary" type="submit" data-i18n="sk_send">Wyślij</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="badges-row">
+                <a class="badge-88x31" href="index.html" style="background:#dbeafe;color:#1e2430;">KRIPUSEK<br>.TOP</a>
+                <span class="badge-88x31" style="background:#fee2e2;color:#b91c1c;">XMAS<br>2026 🎄</span>
+                <span class="badge-88x31" style="background:#1e2430;color:#86efac;">CODED<br>IN SNOW</span>
+                <a class="badge-88x31" href="https://github.com/kripusek" target="_blank" rel="noopener" style="background:#dcfce7;color:#15803d;">GITHUB<br>PAGES</a>
+            </div>
+            <p style="margin-top:12px;">
+                <span data-i18n="cocoa_label">☕ Kubki gorącej czekolady:</span>
+                <strong id="cocoa-count">3</strong>
+                <button id="cocoa-btn" class="hud-btn" type="button" data-i18n="cocoa_btn">+1 dolej</button>
+            </p>
+            <p style="margin-top:10px;">
+                <a href="index.html" data-i18n="back_home">← powrót na kripusek.top</a> • <a href="https://bio.kripusek.top">bio</a> • <a href="https://webos.kripusek.top">webos</a> • <a href="https://nasa.kripusek.top">nasa</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="site.js?v=11"></script>
+    <script src="live.js?v=11"></script>
+    <script src="clicker.js?v=11"></script>
+    <script src="games.js?v=11"></script>
+</body>
+</html>

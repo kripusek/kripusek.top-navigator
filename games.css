@@ -1,0 +1,1068 @@
+/* kripusek.top — Arcade Page (Winter Workshop Clicker + 4 Real-Time Multiplayer Games) */
+
+.hidden {
+    display: none !important;
+}
+
+.sub-heading {
+    margin: 0 0 10px 0;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+/* Mode switcher tabs */
+.arcade-mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.arcade-tab {
+    padding: 7px 14px;
+    font-size: 13.5px;
+}
+
+/* Shared Arcade Buttons */
+.arcade-btn {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: bold;
+    padding: 8px 14px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.12s ease;
+}
+
+.arcade-btn:hover:not(:disabled) {
+    background: var(--blue-soft);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--border);
+}
+
+.arcade-btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--border);
+}
+
+.arcade-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.arcade-btn.primary {
+    background: var(--blue);
+    color: var(--on-blue, #ffffff);
+}
+
+.arcade-btn.primary:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.arcade-btn.danger {
+    background: var(--xmas-red-soft);
+    color: var(--xmas-red);
+}
+
+.arcade-btn.danger:hover:not(:disabled) {
+    background: var(--xmas-red);
+    color: var(--on-blue, #ffffff);
+}
+
+/* =========================================================
+   WINTER WORKSHOP CLICKER
+   ========================================================= */
+.clicker-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.clicker-stage,
+.clicker-shop-col {
+    min-width: 0;
+}
+
+.clicker-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.stat-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.stat-label {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-val {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 15px;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.combo-pill.hot {
+    color: var(--xmas-red);
+}
+
+.clicker-arena {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 196px;
+    padding: 20px;
+    margin-bottom: 14px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--border);
+    overflow: hidden;
+}
+
+.clicker-main-btn {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 170px;
+    height: 150px;
+    padding: 12px;
+    background: var(--blue-soft);
+    color: var(--ink);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.06s ease, background-color 0.12s ease;
+}
+
+.clicker-main-btn:hover {
+    background: var(--amber-soft);
+}
+
+.clicker-main-btn:active,
+.clicker-main-btn.pop {
+    transform: scale(0.95) translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--border);
+}
+
+.clicker-btn-emoji {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.clicker-btn-text {
+    font-size: 14px;
+    text-align: center;
+}
+
+.clicker-float-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+}
+
+.clicker-float-popup {
+    position: absolute;
+    font-family: "Courier New", Consolas, monospace;
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--blue);
+    text-shadow: 1px 1px 0 var(--paper);
+    animation: floatUpFade 0.75s ease-out forwards;
+    white-space: nowrap;
+}
+
+.clicker-float-popup.golden {
+    color: var(--xmas-red);
+    font-size: 18px;
+}
+
+@keyframes floatUpFade {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -44px) scale(1.1); }
+}
+
+.clicker-golden-slot {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.clicker-golden-btn {
+    position: absolute;
+    pointer-events: auto;
+    padding: 6px 10px;
+    background: var(--amber-soft);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    animation: goldenBob 1.1s ease-in-out infinite;
+}
+
+@keyframes goldenBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.clicker-prestige-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    background: var(--amber-soft);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+}
+
+.prestige-info {
+    flex: 1 1 220px;
+    min-width: 0;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+}
+
+.prestige-info p {
+    margin: 4px 0 8px 0;
+    color: var(--ink);
+}
+
+.prestige-progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    margin-bottom: 4px;
+}
+
+.prestige-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    transition: width 0.2s ease;
+}
+
+.prestige-progress-text {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.clicker-badges-wrap {
+    padding: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+}
+
+.badge-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--paper);
+    border: 1.5px dashed var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.badge-chip.unlocked {
+    background: var(--green-soft);
+    color: var(--ink);
+    border-style: solid;
+    box-shadow: 2px 2px 0 var(--border);
+    font-weight: bold;
+}
+
+.upgrades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.upgrade-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 9px 11px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    cursor: pointer;
+}
+
+.upgrade-item:hover:not(:disabled) {
+    background: var(--blue-soft);
+}
+
+.upgrade-item:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.upgrade-main {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.upgrade-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.upgrade-name {
+    font-weight: bold;
+    font-size: 13.5px;
+}
+
+.upgrade-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.upgrade-meta {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.upgrade-cost {
+    font-weight: bold;
+    font-size: 13px;
+    color: var(--blue);
+}
+
+.upgrade-owned {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.clicker-lb-box {
+    padding: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+}
+
+.lb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.lb-head .sub-heading {
+    margin: 0;
+}
+
+.lb-status {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 16px;
+    margin-bottom: 6px;
+}
+
+.lb-list {
+    margin: 0;
+    padding-left: 20px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lb-list li {
+    padding: 3px 4px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.lb-list li:last-child {
+    border-bottom: none;
+}
+
+/* =========================================================
+   MULTIPLAYER LOBBY & ROOMS
+   ========================================================= */
+.game-picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.game-card {
+    text-align: left;
+    padding: 12px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: "Courier New", Consolas, monospace;
+}
+
+.game-card:hover {
+    background: var(--blue-soft);
+}
+
+.game-card.selected {
+    background: var(--blue-soft);
+    outline: 2px solid var(--blue);
+    box-shadow: 4px 4px 0 var(--border);
+}
+
+.game-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.game-card-title {
+    font-weight: bold;
+    font-size: 14.5px;
+}
+
+.game-card-desc {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.lobby-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.join-code-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.code-input {
+    width: 112px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.arcade-notice,
+.arcade-banner {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    background: var(--amber-soft);
+    color: var(--ink);
+    border: 2px solid var(--border);
+}
+
+.arcade-notice:empty,
+.arcade-banner:empty {
+    display: none;
+}
+
+.arcade-notice.error,
+.arcade-banner.error {
+    background: var(--xmas-red-soft);
+    color: var(--xmas-red);
+}
+
+.arcade-banner.win {
+    background: var(--green-soft);
+    color: var(--ink);
+    font-weight: bold;
+}
+
+.open-rooms-wrap {
+    padding: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+}
+
+.open-rooms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.room-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--paper);
+    border: 2px solid var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+}
+
+.room-row-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.room-code-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Courier New", Consolas, monospace;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    border: 1.5px solid var(--border);
+}
+
+/* Active Room Header & Players */
+.room-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+}
+
+.room-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: "Courier New", Consolas, monospace;
+}
+
+.room-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.room-players-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.player-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+}
+
+.player-chip.turn {
+    background: var(--amber-soft);
+    box-shadow: 2px 2px 0 var(--border);
+    font-weight: bold;
+}
+
+.player-chip.me {
+    border-color: var(--blue);
+}
+
+.player-chip.offline {
+    opacity: 0.55;
+}
+
+.waiting-card {
+    padding: 20px;
+    text-align: center;
+    background: var(--card);
+    border: 2px dashed var(--border);
+    font-family: "Courier New", Consolas, monospace;
+}
+
+.game-status-bar {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    text-align: center;
+}
+
+/* =========================================================
+   GAME 1: SNOWBALL DUEL
+   ========================================================= */
+.sb-hud-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: bold;
+}
+
+.sb-player-hud {
+    padding: 5px 10px;
+    background: var(--card);
+    border: 2px solid var(--border);
+}
+
+.sb-timer-pill {
+    padding: 5px 12px;
+    background: var(--amber-soft);
+    border: 2px solid var(--border);
+}
+
+.sb-canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 12px;
+}
+
+#snowball-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 640 / 380;
+    height: auto;
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--border);
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.stage-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffffff;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 4;
+}
+
+.sb-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.snowball-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 40px);
+    gap: 4px;
+    touch-action: none;
+    user-select: none;
+}
+
+.dpad-btn {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 16px;
+    font-weight: bold;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+    cursor: pointer;
+    touch-action: none;
+}
+
+.dpad-btn.active,
+.dpad-btn:active {
+    background: var(--blue-soft);
+}
+
+.dpad-center {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sb-action-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 340px;
+}
+
+.sb-throw-btn {
+    padding: 12px 20px;
+    font-size: 15px;
+}
+
+.controls-hint {
+    margin: 0;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================================================
+   GAME 2: HOLIDAY 4-IN-A-ROW
+   ========================================================= */
+.connect4-board {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 10px;
+    background: var(--blue-soft);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 var(--border);
+}
+
+.c4-cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 5vw, 30px);
+    background: var(--paper);
+    border: 2px solid var(--border);
+    cursor: pointer;
+    padding: 0;
+    user-select: none;
+    transition: background-color 0.1s ease, transform 0.08s ease;
+}
+
+.c4-cell.col-hover {
+    background: var(--amber-soft);
+}
+
+.c4-cell.preview {
+    opacity: 0.55;
+}
+
+.c4-cell.last {
+    outline: 2px solid var(--blue);
+}
+
+.c4-cell.win {
+    background: var(--amber-soft);
+    outline: 3px solid var(--xmas-red);
+    transform: scale(1.05);
+}
+
+.c4-cell:disabled {
+    cursor: default;
+}
+
+/* =========================================================
+   GAME 3: HOLIDAY MEMORY DUEL
+   ========================================================= */
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.memory-board.locked .mem-card:not(.revealed):not(.matched) {
+    opacity: 0.72;
+    cursor: wait;
+}
+
+.mem-card {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: var(--blue-soft);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: clamp(22px, 5.5vw, 32px);
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.mem-card:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    background: var(--amber-soft);
+}
+
+.mem-card.revealed {
+    background: var(--paper);
+}
+
+.mem-card.matched {
+    background: var(--green-soft);
+    box-shadow: 2px 2px 0 var(--border);
+}
+
+.mem-card:disabled {
+    cursor: default;
+}
+
+.mem-owner-tag {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--muted);
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   GAME 4: WINTER SKETCH & GUESS
+   ========================================================= */
+.sk-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.sk-prompt-banner {
+    flex: 1 1 200px;
+    text-align: center;
+    padding: 6px 12px;
+    background: var(--amber-soft);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.sk-main-split {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.sk-canvas-col,
+.sk-chat-col {
+    min-width: 0;
+}
+
+.sk-canvas-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+#sketch-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 600 / 360;
+    height: auto;
+    background: #fffdf9 !important;
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--border);
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.sk-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: var(--card);
+    border: 2px solid var(--border);
+}
+
+.sk-colors,
+.sk-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.sk-color-btn {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    padding: 0;
+}
+
+.sk-color-btn.active {
+    outline: 2px solid var(--blue);
+    transform: scale(1.12);
+}
+
+.sk-size-btn {
+    padding: 3px 7px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    font-weight: bold;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+}
+
+.sk-size-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.sk-tools.disabled {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.sk-chat-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: var(--card);
+    border: 2px solid var(--border);
+}
+
+.sk-chat-log {
+    height: 260px;
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sk-chat-line {
+    word-break: break-word;
+}
+
+.sk-chat-line.correct {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.sk-chat-line.system {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.sk-chat-form {
+    display: flex;
+    gap: 6px;
+}
+
+.sk-chat-form .gb-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE (<= 760px)
+   ========================================================= */
+@media (max-width: 760px) {
+    .clicker-layout,
+    .sk-main-split {
+        grid-template-columns: 1fr;
+    }
+
+    .clicker-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sk-chat-log {
+        height: 170px;
+    }
+
+    .sb-action-col {
+        align-items: center;
+        text-align: center;
+    }
+}

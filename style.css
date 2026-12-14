@@ -16,6 +16,7 @@
     --amber-soft: #fef3c7;
     --xmas-red: #b91c1c;
     --xmas-red-soft: #fee2e2;
+    --on-blue: #ffffff;
 }
 
 [data-theme="dark"] {
@@ -34,6 +35,7 @@
     --amber-soft: #423519;
     --xmas-red: #f87171;
     --xmas-red-soft: #451a1a;
+    --on-blue: #0f172a;
 }
 
 [data-theme="xmas"] {
@@ -52,6 +54,7 @@
     --amber-soft: #453414;
     --xmas-red: #fca5a5;
     --xmas-red-soft: #5c1f1f;
+    --on-blue: #0f172a;
 }
 
 * {
@@ -263,7 +266,7 @@ body {
 
 .top-nav a.active {
     background: var(--blue);
-    color: #fff;
+    color: var(--on-blue);
 }
 
 /* Panels & Boxes */
@@ -465,7 +468,7 @@ body {
     display: inline-block;
     padding: 6px 12px;
     background: var(--blue);
-    color: #fff;
+    color: var(--on-blue);
     text-decoration: none;
     font-family: "Courier New", Consolas, monospace;
     font-size: 13px;
@@ -476,6 +479,7 @@ body {
 
 .btn-link:hover {
     background: var(--ink);
+    color: var(--paper);
 }
 
 /* Mini Snow Drawing Pad */
@@ -587,7 +591,7 @@ body {
     font-weight: bold;
     padding: 8px 16px;
     background: var(--blue);
-    color: #fff;
+    color: var(--on-blue);
     border: 2px solid var(--border);
     box-shadow: 2px 2px 0 var(--border);
     cursor: pointer;
@@ -595,6 +599,7 @@ body {
 
 .gb-submit:hover {
     background: var(--ink);
+    color: var(--paper);
 }
 
 .gb-entries {
@@ -711,4 +716,476 @@ body {
     }
     .logo-box { font-size: 20px; }
     .panel { padding: 14px; }
+}
+
+/* Disabled HUD buttons */
+.hud-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+/* Shared widget hint */
+.widget-hint {
+    margin: 0 0 12px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+/* Live Presence & Cozy Wave */
+.live-presence-panel {
+    padding: 12px 16px;
+}
+
+.live-presence-panel.compact {
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.live-presence-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.live-presence-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: #eab308;
+    flex-shrink: 0;
+}
+
+.live-dot.online {
+    background: #22c55e;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+}
+
+.live-dot.offline {
+    background: #ef4444;
+}
+
+.live-presence-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.live-field-label {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.live-nick-input {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 8px;
+    width: 128px;
+    max-width: 100%;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+}
+
+.live-mood-group,
+.live-wave-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.live-users-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1.5px dashed var(--border);
+}
+
+.live-users-empty {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.live-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: bold;
+    background: var(--card);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+}
+
+.live-user-pill.self {
+    background: var(--blue-soft);
+}
+
+.live-wave-toast {
+    display: none;
+    margin-top: 10px;
+    padding: 7px 12px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    background: var(--amber-soft);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+}
+
+.live-wave-toast.visible {
+    display: block;
+}
+
+.live-wave-toast.error {
+    background: var(--xmas-red-soft);
+    color: var(--xmas-red);
+}
+
+.live-wave-toast.floating {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 180;
+    max-width: calc(100vw - 32px);
+}
+
+/* Arcade Featured Card on index.html */
+.arcade-feature-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--border);
+}
+
+.arcade-feature-body {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.arcade-feature-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.arcade-feature-head h3 {
+    margin: 0;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.arcade-feature-body p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.arcade-cta {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Live Collaborative Christmas Tree */
+.tree-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.tree-palette,
+.tree-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.tree-stage-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.tree-stage {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 360 / 400;
+    background: #eef6ff;
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--border);
+    touch-action: none;
+    cursor: crosshair;
+    user-select: none;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .tree-stage {
+    background: #141b29;
+}
+
+[data-theme="xmas"] .tree-stage {
+    background: #10241b;
+}
+
+.tree-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.tree-mat { fill: #991b1b; stroke: var(--border); stroke-width: 2; }
+.tree-mat-inner { fill: #dc2626; stroke: #facc15; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.tree-trunk { fill: #78350f; stroke: var(--border); stroke-width: 2; }
+.tree-stand { fill: #92400e; stroke: var(--border); stroke-width: 2; }
+.tree-tier-dark { fill: #14532d; stroke: var(--border); stroke-width: 2; stroke-linejoin: round; }
+.tree-tier-mid { fill: #15803d; }
+.tree-tier-top { fill: #16a34a; }
+.tree-garland { fill: none; stroke: #facc15; stroke-width: 3; stroke-dasharray: 4 5; stroke-linecap: round; opacity: 0.9; }
+.tree-top-star { fill: #facc15; stroke: #854d0e; stroke-width: 2; stroke-linejoin: round; }
+.tree-sparkle { fill: #facc15; opacity: 0.35; }
+
+.tree-ornaments-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.tree-orn-item {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    line-height: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    transition: transform 0.12s ease;
+}
+
+.tree-orn-item:hover {
+    transform: translate(-50%, -50%) scale(1.24);
+    z-index: 4;
+}
+
+.tree-orn-item.mine {
+    filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.9));
+}
+
+.tree-stage.twinkling .tree-sparkle {
+    animation: treeTwinkle 0.45s ease-in-out infinite alternate;
+}
+
+.tree-stage.twinkling .tree-orn-item {
+    animation: ornTwinkle 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes treeTwinkle {
+    from { opacity: 0.25; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.6); }
+}
+
+@keyframes ornTwinkle {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(-50%, -50%) scale(1.16); }
+}
+
+.tree-status-msg {
+    min-height: 18px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: var(--ink);
+    text-align: center;
+}
+
+/* Cozy Hearth, 8-Bit Bell Choir & Global Cocoa */
+.hearth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.hearth-fire-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#hearth-canvas {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 280 / 170;
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    display: block;
+    image-rendering: pixelated;
+}
+
+.hearth-meter-row,
+.hearth-cocoa-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+}
+
+.hearth-sep {
+    color: var(--muted);
+}
+
+.hearth-bar-track {
+    width: 100%;
+    max-width: 280px;
+    height: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    overflow: hidden;
+}
+
+.hearth-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ea580c, #facc15);
+    transition: width 0.25s ease;
+}
+
+.hearth-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hearth-last-actor {
+    min-height: 18px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.bell-choir-col {
+    min-width: 0;
+}
+
+.bell-choir-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bell-keys {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bell-key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 76px;
+    padding: 8px 4px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    font-family: "Courier New", Consolas, monospace;
+    cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.1s ease;
+}
+
+.bell-key:hover {
+    background: var(--blue-soft);
+}
+
+.bell-key.active-note {
+    background: var(--amber-soft);
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--border);
+}
+
+.bell-note-name {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.bell-icon {
+    font-size: 16px;
+}
+
+.bell-player {
+    min-height: 14px;
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Guestbook title tags */
+.gb-title-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+@media (max-width: 720px) {
+    .hearth-grid {
+        grid-template-columns: 1fr;
+    }
+    .bell-keys {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .live-presence-controls {
+        width: 100%;
+    }
 }

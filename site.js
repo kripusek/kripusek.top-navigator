@@ -52,6 +52,9 @@
         resolvedTheme = resolveTheme(mode);
         document.documentElement.setAttribute('data-theme', resolvedTheme);
         if (themeSelect) themeSelect.value = mode;
+        window.dispatchEvent(new CustomEvent('krip:themechange', {
+            detail: { mode: themeMode, theme: resolvedTheme }
+        }));
     }
 
     applyThemeMode(themeMode);
@@ -199,6 +202,7 @@
     const translations = {
         pl: {
             nav_home: '[start]',
+            nav_arcade: '[gry]',
             nav_hw: '[hardware]',
             nav_sw: '[software]',
             nav_blog: '[blog]',
@@ -280,10 +284,76 @@
             other_pres: 'Archiwum prezentacji szkolnych i projektowych.',
             back_home: '← powrót na kripusek.top',
             back_other: '← powrót do inne',
-            back_blog: '← powrót na bloga'
+            back_blog: '← powrót na bloga',
+            arcade_card_title: 'Zimowy Salon Gier & Clicker',
+            arcade_card_tag: 'na żywo multiplayer',
+            arcade_card_desc: 'Zagraj w kliker Zimowego Warsztatu albo zmierz się ze znajomymi na żywo: Bitwa na śnieżki, Świąteczne 4 w rzędzie, Świąteczne Memory i Zimowe Kalambury!',
+            arcade_card_cta: 'Otwórz salon gier →',
+            card_arcade_title: 'Salon Gier',
+            card_arcade_desc: 'Clicker + 4 gry multiplayer na żywo.',
+            live_presence_title: 'goście na żywo',
+            live_status_connecting: 'łączenie...',
+            live_status_connected: 'na żywo',
+            live_status_offline: 'ponowne łączenie...',
+            live_online_one: 'osoba online',
+            live_online_few: 'osoby online',
+            live_online_many: 'osób online',
+            live_nick_label: 'Nick:',
+            live_nick_ph: 'twój nick',
+            live_mood_label: 'Nastrój:',
+            mood_cocoa: '☕ Kakao',
+            mood_snow: '❄️ Śnieg',
+            mood_arcade: '🎮 Gry',
+            mood_coding: '💻 Kod',
+            live_wave_label: 'Pomachaj:',
+            live_wave_sent: 'pomachał(a):',
+            live_no_users: 'Brak innych gości',
+            live_you: 'Ty',
+            tree_title: 'wspólna choinka na żywo',
+            tree_tag: 'sync dla wszystkich',
+            tree_hint: 'Wybierz ozdobę i kliknij na choinkę lub matę z prezentami — zobaczą ją wszyscy odwiedzający!',
+            tree_count_label: 'Ozdoby:',
+            tree_undo_mine: '↩️ Usuń moją ostatnią',
+            tree_twinkle_btn: '✨ Rozbłyśnij!',
+            tree_twinkle_msg: 'rozświetlił(a) choinkę!',
+            tree_placed_by: 'Powiesił(a):',
+            orn_red: 'Czerwona bombka',
+            orn_gold: 'Złota bombka',
+            orn_blue: 'Niebieska bombka',
+            orn_star: 'Gwiazdka',
+            orn_ribbon: 'Kokardka',
+            orn_candle: 'Świeczka',
+            orn_gift: 'Prezent',
+            orn_snow: 'Płatek śniegu',
+            hearth_title: 'kominek i chór dzwonków',
+            hearth_tag: 'na żywo + Web Audio',
+            hearth_warmth: 'Ciepło ognia:',
+            hearth_stokes: 'Podłożeń:',
+            hearth_stoke_btn: '🔥 Dorzuć do ognia',
+            hearth_cocoa_label: 'Globalne kakao:',
+            hearth_cocoa_btn: '☕ Wznieś kakao',
+            hearth_last_stoke: 'dorzucił(a) do kominka!',
+            hearth_last_cocoa: 'wzniósł(a) kubek kakao!',
+            bell_title: '8-bitowy chór dzwonków (kliknij klawisz, zagraj dla wszystkich)',
+            bell_mute: '🔇 Wycisz',
+            bell_unmute: '🔊 Dźwięk wł.',
+            bell_muted_label: '🔇 Dźwięk wył.',
+            gb_live_badge: 'na żywo',
+            err_bad_payload: 'Nieprawidłowe dane żądania.',
+            err_rate_limited: 'Zwolnij na chwilę — limit zapytań.',
+            err_room_not_found: 'Nie znaleziono pokoju o tym kodzie.',
+            err_room_full: 'Ten pokój jest już pełny.',
+            err_room_started: 'Gra w tym pokoju już trwa.',
+            err_not_host: 'Tylko gospodarz pokoju może to zrobić.',
+            err_need_players: 'Potrzeba co najmniej 2 graczy, żeby zacząć.',
+            err_not_your_turn: 'To nie jest jeszcze Twoja tura.',
+            err_invalid_move: 'Niedozwolony ruch.',
+            err_not_drawer: 'Tylko osoba rysująca może teraz rysować.',
+            err_ws_reconnected: 'Połączenie WebSocket zostało odnowione — wrócono do lobby.'
         },
         en: {
             nav_home: '[home]',
+            nav_arcade: '[arcade]',
             nav_hw: '[hardware]',
             nav_sw: '[software]',
             nav_blog: '[blog]',
@@ -365,18 +435,105 @@
             other_pres: 'School & project presentations archive.',
             back_home: '← back to kripusek.top',
             back_other: '← back to other',
-            back_blog: '← back to blog'
+            back_blog: '← back to blog',
+            arcade_card_title: 'Winter Arcade & Clicker',
+            arcade_card_tag: 'live multiplayer',
+            arcade_card_desc: 'Play Winter Workshop Clicker or challenge visitors in real time: Snowball Duel, Holiday 4-in-a-Row, Holiday Memory Duel & Winter Sketch & Guess!',
+            arcade_card_cta: 'Open arcade →',
+            card_arcade_title: 'Arcade',
+            card_arcade_desc: 'Clicker + 4 live multiplayer games.',
+            live_presence_title: 'visitors live',
+            live_status_connecting: 'connecting...',
+            live_status_connected: 'live',
+            live_status_offline: 'reconnecting...',
+            live_online_one: 'online',
+            live_online_few: 'online',
+            live_online_many: 'online',
+            live_nick_label: 'Nick:',
+            live_nick_ph: 'your nick',
+            live_mood_label: 'Mood:',
+            mood_cocoa: '☕ Cocoa',
+            mood_snow: '❄️ Snow',
+            mood_arcade: '🎮 Arcade',
+            mood_coding: '💻 Coding',
+            live_wave_label: 'Wave:',
+            live_wave_sent: 'waved:',
+            live_no_users: 'No other visitors',
+            live_you: 'You',
+            tree_title: 'live community tree',
+            tree_tag: 'shared live',
+            tree_hint: 'Pick an ornament and click on the tree or gift mat — everyone online sees it live!',
+            tree_count_label: 'Ornaments:',
+            tree_undo_mine: '↩️ Remove my last',
+            tree_twinkle_btn: '✨ Twinkle!',
+            tree_twinkle_msg: 'made the tree twinkle!',
+            tree_placed_by: 'Placed by:',
+            orn_red: 'Red bauble',
+            orn_gold: 'Gold bauble',
+            orn_blue: 'Blue bauble',
+            orn_star: 'Star',
+            orn_ribbon: 'Ribbon',
+            orn_candle: 'Candle',
+            orn_gift: 'Gift',
+            orn_snow: 'Snowflake',
+            hearth_title: 'cozy hearth & bell choir',
+            hearth_tag: 'live + Web Audio',
+            hearth_warmth: 'Hearth warmth:',
+            hearth_stokes: 'Stokes:',
+            hearth_stoke_btn: '🔥 Stoke fire',
+            hearth_cocoa_label: 'Global cocoa:',
+            hearth_cocoa_btn: '☕ Cheers cocoa',
+            hearth_last_stoke: 'stoked the fire!',
+            hearth_last_cocoa: 'cheered with cocoa!',
+            bell_title: '8-bit bell choir (click a key to play for everyone)',
+            bell_mute: '🔇 Mute',
+            bell_unmute: '🔊 Sound on',
+            bell_muted_label: '🔇 Sound off',
+            gb_live_badge: 'live',
+            err_bad_payload: 'Invalid request payload.',
+            err_rate_limited: 'Slow down for a moment — rate limited.',
+            err_room_not_found: 'Room with that code was not found.',
+            err_room_full: 'This room is already full.',
+            err_room_started: 'The match in this room has already started.',
+            err_not_host: 'Only the room host can do that.',
+            err_need_players: 'Need at least 2 players to start.',
+            err_not_your_turn: 'It is not your turn yet.',
+            err_invalid_move: 'Invalid move.',
+            err_not_drawer: 'Only the current drawer can draw.',
+            err_ws_reconnected: 'WebSocket reconnected — returned to the lobby.'
         }
     };
 
+    let currentLang = 'pl';
+
+    window.kripGetLang = function () {
+        return currentLang;
+    };
+
+    window.kripGetTheme = function () {
+        return resolvedTheme;
+    };
+
+    window.kripRegisterTranslations = function (dict) {
+        if (!dict || typeof dict !== 'object') return;
+        if (dict.pl && typeof dict.pl === 'object') {
+            Object.assign(translations.pl, dict.pl);
+        }
+        if (dict.en && typeof dict.en === 'object') {
+            Object.assign(translations.en, dict.en);
+        }
+        applyLang(currentLang);
+    };
+
     window.kripGetText = function (key) {
-        const lang = localStorage.getItem('krip_lang') || ((navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en');
-        return (translations[lang] && translations[lang][key]) || key;
+        const lang = currentLang || localStorage.getItem('krip_lang') || ((navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en');
+        return (translations[lang] && translations[lang][key]) || (translations.en && translations.en[key]) || key;
     };
 
     function applyLang(lang) {
-        const dict = translations[lang] || translations.pl;
-        document.documentElement.lang = lang;
+        currentLang = (lang === 'en') ? 'en' : 'pl';
+        const dict = translations[currentLang] || translations.pl;
+        document.documentElement.lang = currentLang;
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -389,11 +546,15 @@
         });
 
         document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.lang === lang);
+            btn.classList.toggle('active', btn.dataset.lang === currentLang);
         });
 
         const xmasEl = document.getElementById('xmas-countdown');
-        if (xmasEl) xmasEl.textContent = getXmasText(lang);
+        if (xmasEl) xmasEl.textContent = getXmasText(currentLang);
+
+        window.dispatchEvent(new CustomEvent('krip:langchange', {
+            detail: { lang: currentLang }
+        }));
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
