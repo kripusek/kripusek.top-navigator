@@ -1,29 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My first entry</title>
+    <title>My first entry — kripusek.top</title>
     <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
 </head>
 <body>
-    <div class="logobut" onclick="location.href='/blog.html'">
-        Back to blog
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="page">
+        <header class="site-header">
+            <div class="header-top">
+                <a class="logo-box" href="../index.html">Kripusek.top</a>
+                <div class="hud-meta">
+                    <button id="snow-toggle" class="snow-btn" type="button">[snow: ON]</button>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <a href="../index.html">[home]</a>
+                <a href="../hardware.html">[hardware]</a>
+                <a href="../software.html">[software]</a>
+                <a class="active" href="../blog.html">[blog]</a>
+                <a href="../other.html">[other]</a>
+            </nav>
+        </header>
+
+        <article class="post-content">
+            <h1>My first entry</h1>
+            <p style="color:#00ffff; font-family:'Courier New',monospace;">31.10.2026</p>
+
+            <h2>Hi</h2>
+            <p>This is where I just wanted to thank stardance for doing their ysws, it was really nice</p>
+
+            <p>I don't really have anything else to say but here is my hackpad that I got to made during stardance.</p>
+
+            <img src="https://stardance.hackclub.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NDA2ODM4LCJwdXIiOiJibG9iX2lkIn19--d0e0091b7eae7d62274dc109fa8f8205ab071ef4/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbMTYwMCw5MDBdLCJzYXZlciI6eyJzdHJpcCI6dHJ1ZSwicXVhbGl0eSI6NzV9fSwicHVyIjoidmFyaWF0aW9uIn19--5394ecd620f1b8ee9be71be3f37cd22b8a88953c/2026-09-1015.14.367238284386086289473.jpg"
+                 alt="My hackpad"
+                 style="max-width:100%; border:2px solid #fff;">
+        </article>
+
+        <footer class="site-footer">
+            <a href="../blog.html">← back to blog</a>
+        </footer>
     </div>
 
-    <article class="post-content">
-        <h1>My first entry</h1>
-         <p>31.10.2026</p>
-
-        <h2>Hi</h2>
-        <p>This is where I just wanted to thank stardance for doing their ysws, it was really nice</p>
-
-        <p>I don't really have anything else to say but here is my hackpad that I got to made during stardance.</p>
-
-        <img src="https://stardance.hackclub.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NDA2ODM4LCJwdXIiOiJibG9iX2lkIn19--d0e0091b7eae7d62274dc109fa8f8205ab071ef4/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbMTYwMCw5MDBdLCJzYXZlciI6eyJzdHJpcCI6dHJ1ZSwicXVhbGl0eSI6NzV9fSwicHVyIjoidmFyaWF0aW9uIn19--5394ecd620f1b8ee9be71be3f37cd22b8a88953c/2026-09-1015.14.367238284386086289473.jpg"
-             alt="My hackpad"
-             style="max-width:100%">
-    </article>
+    <script src="../site.js"></script>
 </body>
 </html>

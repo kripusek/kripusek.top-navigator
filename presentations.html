@@ -2,27 +2,57 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>other</title>
+    <title>Presentations — kripusek.top</title>
 </head>
 <body>
+    <canvas id="snow-canvas"></canvas>
 
-    <div class="logobut" onclick="location.href='index.html'">
-        Kripusek.top
-        </div>
-<div class="buttons">
-            <div id="myButton" class="button" onclick="location.href='https://docs.google.com/presentation/d/1CRi3YO-24jTAIQrx0YJHBh8CFaqIAr8oJunzUkQgmYI/edit?usp=sharing'">
-                Presentation for health education (in polish)
+    <div class="page">
+        <header class="site-header">
+            <div class="header-top">
+                <a class="logo-box" href="index.html">Kripusek.top</a>
+                <div class="hud-meta">
+                    <span class="hit-counter"><span>VISITS:</span><span id="hit-count">000000</span></span>
+                    <button id="snow-toggle" class="snow-btn" type="button">[snow: ON]</button>
                 </div>
+            </div>
+            <nav class="top-nav">
+                <a href="index.html">[home]</a>
+                <a href="hardware.html">[hardware]</a>
+                <a href="software.html">[software]</a>
+                <a href="blog.html">[blog]</a>
+                <a class="active" href="other.html">[other]</a>
+                <a href="https://github.com/kripusek" target="_blank" rel="noopener">[github ↗]</a>
+            </nav>
+        </header>
 
-
-
+        <section class="panel">
+            <h2 class="panel-title">
+                <span>presentations</span>
+                <span class="tag pink">slides</span>
+            </h2>
+            <div class="item-grid">
+                <div class="item-card">
+                    <div>
+                        <h3>Health Education</h3>
+                        <p>Presentation for health education (in Polish).</p>
                     </div>
-                    
+                    <div class="item-footer">
+                        <span class="tag">Google Slides</span>
+                        <a class="btn-link" href="https://docs.google.com/presentation/d/1CRi3YO-24jTAIQrx0YJHBh8CFaqIAr8oJunzUkQgmYI/edit?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        
+        <footer class="site-footer">
+            <a href="other.html">← back to other</a>
+        </footer>
+    </div>
 
+    <script src="site.js"></script>
 </body>
 </html>

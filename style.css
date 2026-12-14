@@ -1,113 +1,409 @@
+/* kripusek.top — handmade indie-web stylesheet (anti-AI-slop) */
+
+:root {
+    --bg: #f4f0e6;
+    --paper: #fffdf7;
+    --ink: #141414;
+    --muted: #525252;
+    --cyan: #00ffff;
+    --blue: #00b7ff;
+    --pink: #fa017d;
+    --purple: #660085;
+    --lime: #00e600;
+    --yellow: #fff066;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    text-align: center;
-    background-color: beige;
+    padding: 0;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    line-height: 1.5;
 }
 
-
-.logo {
-    display: block;
-    margin: 40px auto 0;
-    width: 300px;
-    background-color: #00ffff;
-    font-size: 35px;
-    border-style: double;
-    border-color: #660085;
-    border-radius: 4px;
-    margin-top: 35px;
-    margin-bottom: 55px;
+#snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
 }
 
-.logobut {
-    display: block;
-    margin: 40px auto 0;
-    width: 300px;
-    background-color: #00b7ff;
-    font-size: 35px;
-    border-style: double;
-    border-color: #660085;
-    border-radius: 4px;
-    margin-top: 35px;
-    margin-bottom: 55px;
+.page {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
 }
 
-.logobut:hover{
-    background-color: aquamarine;
+/* Header & Navigation */
+.site-header {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 16px 20px;
+    margin-bottom: 24px;
 }
 
-.button {
-    background-color: #fa017d;
-    color: white;
-    padding: 10px 20px;
-    text-align: center;
-    cursor: pointer;
-    border-radius: 5px;
-    display: inline-block;
-    border-color: rgb(0, 255, 0);
-    border-width: 3px;
-    border-style: solid;
-    font-size: 60px;
-    }
-    
-.button:hover {
-background-color: #660085;
-}
-
-.button2 {
-    background-color: #df1fdf;
-    color: white;
-    padding: 10px 20px;
-    text-align: center;
-    cursor: pointer;
-    border-radius: 5px;
-    display: inline-block;
-    border-color: rgb(183, 0, 255);
-    border-width: 3px;
-    border-style: solid;
-    font-size: 60px;
-    }
-    
-.button2:hover {
-background-color: #007185;
-    }
-
-.buttons {
+.header-top {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-
-    gap: 50px 300px;
-
-    max-width: 1500px;
-    margin: 55px auto 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
+.logo-box {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--cyan);
+    border: 4px double var(--purple);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.logo-box:hover {
+    background: var(--yellow);
+}
+
+.hud-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+}
+
+.hit-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #111;
+    color: var(--lime);
+    border: 2px inset #666;
+    padding: 4px 10px;
+    font-family: "Courier New", Consolas, monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.snow-btn {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    background: #e6e2d8;
+    color: var(--ink);
+    border: 2px outset #fff;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.snow-btn:active {
+    border-style: inset;
+}
+
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px dashed #bdb7a8;
+}
+
+.top-nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ece8dc;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.top-nav a:hover {
+    background: var(--cyan);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.top-nav a.active {
+    background: var(--pink);
+    color: #fff;
+}
+
+/* Panels & Boxes */
+.panel {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.panel-title {
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1.5px solid var(--ink);
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.tag.cyan { background: var(--cyan); }
+.tag.pink { background: var(--pink); color: #fff; }
+.tag.lime { background: var(--lime); }
+
+/* Main 4-Button Navigator */
+.nav-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.nav-btn {
+    display: block;
+    text-decoration: none;
+    padding: 18px 16px;
+    background: var(--pink);
+    color: #fff;
+    border: 3px solid var(--lime);
+    outline: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform 0.08s ease;
+}
+
+.nav-btn:hover {
+    background: var(--purple);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+}
+
+.nav-btn.alt {
+    background: #df1fdf;
+    border-color: var(--cyan);
+}
+
+.nav-btn.alt:hover {
+    background: #007185;
+}
+
+.nav-btn h3 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-family: "Courier New", Consolas, monospace;
+}
+
+.nav-btn p {
+    margin: 0;
+    font-size: 13px;
+    color: #f8fafc;
+}
+
+/* Item Lists (Hardware / Software / Other) */
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.item-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+    background: #faf7ee;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.item-card h3 {
+    margin: 0 0 6px 0;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 17px;
+}
+
+.item-card p {
+    margin: 0 0 12px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.btn-link {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--blue);
+    color: #fff;
+    text-decoration: none;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-link:hover {
+    background: var(--purple);
+}
+
+/* Logbook */
+.logbook-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.logbook-list li {
+    padding: 8px 10px;
+    border-bottom: 1px dashed #c4beae;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 14px;
+}
+
+.logbook-list li:last-child {
+    border-bottom: none;
+}
+
+.log-date {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--cyan);
+    padding: 1px 6px;
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+/* Blog */
 .blog-list {
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .post-card {
-    background-color: #222;
+    background: #222;
     color: antiquewhite;
-    padding: 25px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    text-align: left;
+    padding: 18px 20px;
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.post-card h2 {
+    margin: 0 0 6px 0;
+    font-family: "Courier New", Consolas, monospace;
 }
 
 .post-card a {
     color: #ff4fd9;
+    font-weight: bold;
 }
 
 .post-content {
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 25px;
     background: #222;
-    color: white;
-    border-radius: 10px;
-    text-align: left;
+    color: #fff;
+    padding: 24px;
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
     line-height: 1.7;
+}
+
+.post-content a {
+    color: var(--cyan);
+}
+
+/* 88x31 IndieWeb Badges */
+.badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.badge-88x31 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 31px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.05;
+    border: 2px outset #fff;
+    text-decoration: none;
+    user-select: none;
+}
+
+.site-footer {
+    text-align: center;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 26px;
+}
+
+.site-footer a {
+    color: var(--purple);
+    font-weight: bold;
+}
+
+/* Legacy classes kept for any unedited pages */
+.logobut {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 8px 18px;
+    background-color: var(--blue);
+    font-size: 24px;
+    font-family: "Courier New", Consolas, monospace;
+    font-weight: bold;
+    border: 4px double var(--purple);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+@media (max-width: 560px) {
+    .logo-box { font-size: 21px; }
+    .panel { padding: 14px; }
 }
