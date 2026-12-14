@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
@@ -84,19 +84,22 @@
         <section class="panel">
             <h2 class="panel-title">
                 <span>guestbook</span>
-                <span class="tag pink">sign via GitHub</span>
+                <span class="tag pink">self-hosted on srvcs2</span>
             </h2>
             <p style="margin-top:0; font-size:13.5px; color:var(--muted);">
-                Leave a note in the public logbook below (powered by GitHub Issues — no ads, no bloat).
+                Leave a note in the public logbook — no login needed.
             </p>
-            <script src="https://utteranc.es/client.js"
-                    repo="kripusek/kripusek.top-navigator"
-                    issue-term="guestbook"
-                    label="guestbook"
-                    theme="github-light"
-                    crossorigin="anonymous"
-                    async>
-            </script>
+            <form id="gb-form" class="gb-form">
+                <div class="gb-row">
+                    <input id="gb-name" class="gb-input" type="text" maxlength="32" placeholder="your name / nick" required>
+                    <button id="gb-submit" class="gb-submit" type="submit">sign guestbook</button>
+                </div>
+                <textarea id="gb-message" class="gb-textarea" maxlength="280" placeholder="write something (max 280 chars)..." required></textarea>
+                <div id="gb-status" class="gb-status"></div>
+            </form>
+            <ul id="gb-entries" class="gb-entries">
+                <li class="gb-entry">Loading guestbook...</li>
+            </ul>
         </section>
 
         <footer class="site-footer">
@@ -112,6 +115,74 @@
         </footer>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=3"></script>
+    <script>
+        (function () {
+            const API = 'https://guestbook.kripusek.top/api/guestbook';
+            const listEl = document.getElementById('gb-entries');
+            const form = document.getElementById('gb-form');
+            const statusEl = document.getElementById('gb-status');
+
+            function esc(str) {
+                const d = document.createElement('div');
+                d.textContent = str;
+                return d.innerHTML;
+            }
+
+            function render(entries) {
+                if (!entries || !entries.length) {
+                    listEl.innerHTML = '<li class="gb-entry">No entries yet. Be the first!</li>';
+                    return;
+                }
+                listEl.innerHTML = entries.map(e => `
+                    <li class="gb-entry">
+                        <div class="gb-entry-head">
+                            <span class="gb-author">${esc(e.name)}</span>
+                            <span>${esc(e.created_at)}</span>
+                        </div>
+                        <div>${esc(e.message)}</div>
+                    </li>
+                `).join('');
+            }
+
+            async function loadEntries() {
+                try {
+                    const res = await fetch(API, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    render(await res.json());
+                } catch (err) {
+                    listEl.innerHTML = '<li class="gb-entry">Could not reach guestbook.kripusek.top</li>';
+                }
+            }
+
+            form.addEventListener('submit', async function (ev) {
+                ev.preventDefault();
+                const name = document.getElementById('gb-name').value.trim();
+                const message = document.getElementById('gb-message').value.trim();
+                if (!name || !message) return;
+
+                statusEl.textContent = 'Sending...';
+                try {
+                    const res = await fetch(API, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, message })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        statusEl.textContent = data.error || 'Error sending message.';
+                        return;
+                    }
+                    document.getElementById('gb-message').value = '';
+                    statusEl.textContent = 'Signed!';
+                    loadEntries();
+                } catch (err) {
+                    statusEl.textContent = 'Network error.';
+                }
+            });
+
+            loadEntries();
+        })();
+    </script>
 </body>
 </html>

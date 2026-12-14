@@ -313,6 +313,96 @@ body {
     font-weight: bold;
 }
 
+/* Guestbook Form & Entries */
+.gb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #faf7ee;
+    border: 2px solid var(--ink);
+}
+
+.gb-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gb-input, .gb-textarea {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13.5px;
+    padding: 7px 10px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+}
+
+.gb-input {
+    flex: 1 1 180px;
+}
+
+.gb-textarea {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+}
+
+.gb-submit {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: bold;
+    padding: 7px 16px;
+    background: var(--pink);
+    color: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+}
+
+.gb-submit:hover {
+    background: var(--purple);
+}
+
+.gb-status {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.gb-entries {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gb-entry {
+    padding: 10px 12px;
+    background: #faf7ee;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13.5px;
+}
+
+.gb-entry-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.gb-author {
+    font-weight: bold;
+    color: var(--purple);
+}
+
 /* Blog */
 .blog-list {
     display: flex;
