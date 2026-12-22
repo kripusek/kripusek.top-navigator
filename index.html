@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
@@ -11,6 +11,46 @@
     <canvas id="bg-snow" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;"></canvas>
 
     <div class="page">
+        <section class="mitxela-stage" aria-label="Nawigacja główna">
+            <div class="mitxela-item dragclass" style="left:28%;top:40%;" data-href="#nawigator">
+                <svg viewBox="0 0 360 54" width="320" height="48" aria-label="KRIPUSEK.TOP" role="img">
+                    <text x="4" y="42" class="ink-word ink-main">KRIPUSEK.TOP</text>
+                </svg>
+            </div>
+            <a class="mitxela-item dragclass" style="left:64%;top:16%;" href="games.html" data-i18n-aria="nav_arcade">
+                <svg viewBox="0 0 120 44" width="110" height="40" aria-label="GRY" role="img">
+                    <text x="4" y="34" class="ink-word">GRY</text>
+                </svg>
+            </a>
+            <a class="mitxela-item dragclass" style="left:12%;top:22%;" href="https://spis.kripusek.top" target="_blank" rel="noopener">
+                <svg viewBox="0 0 140 44" width="125" height="40" aria-label="SPIS" role="img">
+                    <text x="4" y="34" class="ink-word">SPIS</text>
+                </svg>
+            </a>
+            <a class="mitxela-item dragclass" style="left:10%;top:68%;" href="hardware.html">
+                <svg viewBox="0 0 220 44" width="195" height="40" aria-label="HARDWARE" role="img">
+                    <text x="4" y="34" class="ink-word">HARDWARE</text>
+                </svg>
+            </a>
+            <a class="mitxela-item dragclass" style="left:52%;top:66%;" href="software.html">
+                <svg viewBox="0 0 220 44" width="195" height="40" aria-label="SOFTWARE" role="img">
+                    <text x="4" y="34" class="ink-word">SOFTWARE</text>
+                </svg>
+            </a>
+            <a class="mitxela-item dragclass" style="left:72%;top:44%;" href="blog.html">
+                <svg viewBox="0 0 130 44" width="115" height="40" aria-label="BLOG" role="img">
+                    <text x="4" y="34" class="ink-word">BLOG</text>
+                </svg>
+            </a>
+            <a class="mitxela-item dragclass" style="left:32%;top:78%;" href="other.html">
+                <svg viewBox="0 0 130 44" width="115" height="40" aria-label="INNE" role="img">
+                    <text x="4" y="34" class="ink-word">INNE</text>
+                </svg>
+            </a>
+            <a class="mitxela-scroll-hint" href="#nawigator">↓ niżej gry, śnieg i księga gości</a>
+        </section>
+
+        <div id="nawigator"></div>
         <div class="lights-bar" aria-hidden="true">
             <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
             <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
@@ -338,6 +378,43 @@
             });
 
             loadEntries();
+        })();
+    </script>
+    <script>
+        (function () {
+            const items = document.querySelectorAll('.mitxela-stage .dragclass');
+            items.forEach((el) => {
+                let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+                el.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0) return;
+                    dragging = true;
+                    moved = false;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    origLeft = el.offsetLeft;
+                    origTop = el.offsetTop;
+                    el.setPointerCapture(e.pointerId);
+                    el.style.zIndex = '60';
+                });
+                el.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                    if (moved) {
+                        el.style.left = (origLeft + dx) + 'px';
+                        el.style.top = (origTop + dy) + 'px';
+                    }
+                });
+                el.addEventListener('pointerup', () => { dragging = false; el.style.zIndex = ''; });
+                el.addEventListener('click', (e) => {
+                    if (moved) { e.preventDefault(); moved = false; return; }
+                    if (el.dataset.href) {
+                        const target = document.querySelector(el.dataset.href);
+                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
         })();
     </script>
 </body>
