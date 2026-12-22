@@ -1303,3 +1303,7 @@ body {
     .ink-word { font-size: 24px; }
     .ink-word.ink-main { font-size: 28px; }
 }
+
+.is-hidden { display: none !important; }
+.mitxela-btn { border: 0; background: transparent; padding: 0; }
+.mitxela-stage { height: 92vh; }
