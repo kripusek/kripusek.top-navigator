@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <title>kripusek.top</title>
 </head>
@@ -47,9 +47,14 @@
                     <text x="4" y="34" class="ink-word">INNE</text>
                 </svg>
             </a>
-            <a class="mitxela-scroll-hint" href="#nawigator">↓ niżej gry, śnieg i księga gości</a>
+            <button class="mitxela-item mitxela-btn dragclass" id="christmas-btn" style="left:60%;top:78%;" type="button" aria-expanded="false" aria-controls="christmas-panel">
+                <svg viewBox="0 0 230 44" width="205" height="40" aria-label="CHRISTMAS" role="img">
+                    <text x="4" y="34" class="ink-word">CHRISTMAS</text>
+                </svg>
+            </button>
         </section>
 
+        <div id="christmas-panel" class="is-hidden">
         <div id="nawigator"></div>
         <div class="lights-bar" aria-hidden="true">
             <span class="bulb red"></span><span class="bulb green"></span><span class="bulb gold"></span><span class="bulb blue"></span>
@@ -248,9 +253,10 @@
                 <button id="cocoa-btn" class="hud-btn" type="button" data-i18n="cocoa_btn">+1 dolej</button>
             </p>
             <p style="margin-top:10px;">
-                kripusek.top • <a href="games.html" data-i18n="nav_arcade">[gry]</a> • <a href="https://bio.kripusek.top">bio</a> • <a href="https://webos.kripusek.top">webos</a> • <a href="https://nasa.kripusek.top">nasa</a>
+                kripusek.top • <a href="games.html" data-i18n="nav_arcade">[gry]</a> • <a href="https://spis.kripusek.top">spis</a> • <a href="https://bio.kripusek.top">bio</a> • <a href="https://webos.kripusek.top">webos</a> • <a href="https://nasa.kripusek.top">nasa</a>
             </p>
         </footer>
+        </div>
     </div>
 
     <div id="lightbox" class="lightbox-backdrop">
@@ -409,9 +415,20 @@
                 el.addEventListener('pointerup', () => { dragging = false; el.style.zIndex = ''; });
                 el.addEventListener('click', (e) => {
                     if (moved) { e.preventDefault(); moved = false; return; }
-                    if (el.dataset.href) {
-                        const target = document.querySelector(el.dataset.href);
-                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    if (el.id === 'christmas-btn' || el.dataset.href === '#nawigator') {
+                        const panel = document.getElementById('christmas-panel');
+                        if (panel) {
+                            const opening = panel.classList.contains('is-hidden');
+                            panel.classList.toggle('is-hidden', !opening && el.id === 'christmas-btn');
+                            if (el.id === 'christmas-btn') el.setAttribute('aria-expanded', String(opening));
+                            if (opening || el.dataset.href === '#nawigator') {
+                                if (el.id === 'christmas-btn') {
+                                    const sel = document.getElementById('theme-select');
+                                    if (sel) { sel.value = 'xmas'; sel.dispatchEvent(new Event('change')); }
+                                }
+                                panel.scrollIntoView({ behavior: 'smooth' });
+                            }
+                        }
                     }
                 });
             });
