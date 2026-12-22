@@ -1307,3 +1307,17 @@ body {
 .is-hidden { display: none !important; }
 .mitxela-btn { border: 0; background: transparent; padding: 0; }
 .mitxela-stage { height: 92vh; }
+
+/* Keep pure mitxela.com light canvas until CHRISTMAS is clicked */
+html:has(#christmas-panel.is-hidden) {
+    --bg: #fcfcfd !important;
+    --paper: #fcfcfd !important;
+    --card: #f0f0f0 !important;
+    --ink: #1a1a1a !important;
+    --muted: #555555 !important;
+    --border: #d8d9dd !important;
+    --blue: #0645ad !important;
+}
+html:has(#christmas-panel.is-hidden) #bg-snow {
+    display: none !important;
+}
