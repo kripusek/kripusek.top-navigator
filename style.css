@@ -1,13 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin,latin-ext");
+
 /* kripusek.top — clean, pleasant & festive indie-web stylesheet */
 
 :root {
-    --bg: #f3efe6;
-    --paper: #fffdf9;
-    --card: #f9f6ee;
-    --ink: #1e2430;
-    --muted: #5b6475;
-    --border: #2c3444;
-    --blue: #2563eb;
+    --bg: #fafafa;
+    --paper: #fcfcfd;
+    --card: #f3f4f6;
+    --ink: #111827;
+    --muted: #4b5563;
+    --border: #d0d7de;
+    --blue: #0969da;
     --blue-soft: #dbeafe;
     --rose: #be185d;
     --rose-soft: #fce7f3;
@@ -16,17 +18,17 @@
     --amber-soft: #fef3c7;
     --xmas-red: #b91c1c;
     --xmas-red-soft: #fee2e2;
-    --on-blue: #ffffff;
+    --on-blue: #fcfcfd;
 }
 
 [data-theme="dark"] {
-    --bg: #141720;
-    --paper: #1c202c;
-    --card: #242938;
-    --ink: #e5e9f0;
-    --muted: #9aa4b8;
-    --border: #3d465c;
-    --blue: #60a5fa;
+    --bg: #0d1117;
+    --paper: #161b22;
+    --card: #21262d;
+    --ink: #f0f6fc;
+    --muted: #8b949e;
+    --border: #30363d;
+    --blue: #58a6ff;
     --blue-soft: #1e3a5f;
     --rose: #f472b6;
     --rose-soft: #4a1d36;
@@ -65,12 +67,8 @@ body {
     margin: 0;
     padding: 0;
     background-color: var(--bg);
-    background-image:
-        linear-gradient(to right, rgba(30, 36, 48, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 36, 48, 0.04) 1px, transparent 1px);
-    background-size: 28px 28px;
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     line-height: 1.55;
 }
 
@@ -130,8 +128,8 @@ body {
 /* Header & Navigation */
 .site-header {
     background: var(--paper);
-    border: 2px solid var(--border);
-    box-shadow: 5px 5px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     padding: 16px 20px;
     margin-bottom: 22px;
 }
@@ -155,13 +153,13 @@ body {
     display: inline-block;
     padding: 6px 14px;
     background: var(--blue-soft);
-    border: 2px solid var(--border);
-    font-family: "Courier New", Consolas, monospace;
+    border: 1px solid var(--border);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 24px;
     font-weight: bold;
     color: var(--ink);
     text-decoration: none;
-    box-shadow: 3px 3px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .logo-box:hover {
@@ -176,7 +174,7 @@ body {
     background: var(--xmas-red-soft);
     color: var(--xmas-red);
     border: 1.5px solid var(--border);
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12.5px;
     font-weight: bold;
 }
@@ -186,7 +184,7 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
 }
 
@@ -196,23 +194,23 @@ body {
     gap: 6px;
     background: #1e2430;
     color: #86efac;
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     padding: 4px 10px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-weight: bold;
     letter-spacing: 1px;
 }
 
 .hud-btn {
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     font-weight: bold;
     background: var(--card);
     color: var(--ink);
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     padding: 4px 9px;
     cursor: pointer;
-    box-shadow: 2px 2px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .hud-btn:hover {
@@ -225,15 +223,15 @@ body {
 }
 
 .hud-select {
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     font-weight: bold;
     background: var(--card);
     color: var(--ink);
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     padding: 4px 8px;
     cursor: pointer;
-    box-shadow: 2px 2px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .top-nav {
@@ -248,20 +246,20 @@ body {
 .top-nav a {
     display: inline-block;
     padding: 6px 13px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 14px;
     font-weight: bold;
     text-decoration: none;
     color: var(--ink);
     background: var(--card);
-    border: 2px solid var(--border);
-    box-shadow: 2px 2px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .top-nav a:hover {
     background: var(--blue-soft);
     transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .top-nav a.active {
@@ -272,8 +270,8 @@ body {
 /* Panels & Boxes */
 .panel {
     background: var(--paper);
-    border: 2px solid var(--border);
-    box-shadow: 5px 5px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     padding: 20px;
     margin-bottom: 22px;
 }
@@ -281,8 +279,8 @@ body {
 .panel-title {
     margin: 0 0 12px 0;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--border);
-    font-family: "Courier New", Consolas, monospace;
+    border-bottom: 1px solid var(--border);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 19px;
     display: flex;
     align-items: center;
@@ -294,7 +292,7 @@ body {
 .tag {
     display: inline-block;
     padding: 2px 8px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12px;
     font-weight: bold;
     border: 1.5px solid var(--border);
@@ -316,8 +314,8 @@ body {
 }
 
 .snow-photo-wrap {
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     background: var(--card);
     padding: 8px;
     cursor: zoom-in;
@@ -326,7 +324,7 @@ body {
 
 .snow-photo-wrap:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .snow-photo-wrap img {
@@ -340,7 +338,7 @@ body {
 
 .snow-caption {
     margin-top: 6px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12px;
     color: var(--muted);
     text-align: center;
@@ -384,15 +382,15 @@ body {
     padding: 15px 14px;
     background: var(--card);
     color: var(--ink);
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     transition: transform 0.08s ease, background-color 0.12s ease;
 }
 
 .nav-btn:hover {
     background: var(--blue-soft);
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .nav-btn.alt:hover {
@@ -402,7 +400,7 @@ body {
 .nav-btn h3 {
     margin: 0 0 4px 0;
     font-size: 20px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     color: var(--blue);
 }
 
@@ -425,7 +423,7 @@ body {
     gap: 12px;
     padding: 14px;
     background: var(--green-soft);
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
 }
 
 /* Item Lists (Hardware / Software / Other) */
@@ -441,13 +439,13 @@ body {
     justify-content: space-between;
     padding: 14px;
     background: var(--card);
-    border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .item-card h3 {
     margin: 0 0 6px 0;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 17px;
 }
 
@@ -470,11 +468,11 @@ body {
     background: var(--blue);
     color: var(--on-blue);
     text-decoration: none;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     font-weight: bold;
-    border: 2px solid var(--border);
-    box-shadow: 2px 2px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .btn-link:hover {
@@ -495,8 +493,8 @@ body {
     aspect-ratio: 420 / 180;
     height: auto;
     background: #dce7f3;
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     cursor: crosshair;
     touch-action: none;
     display: block;
@@ -507,7 +505,7 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     color: var(--muted);
 }
@@ -522,7 +520,7 @@ body {
 .logbook-list li {
     padding: 8px 6px;
     border-bottom: 1px dashed #cbc4b5;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13.5px;
 }
 
@@ -547,7 +545,7 @@ body {
     margin-bottom: 16px;
     padding: 12px;
     background: var(--card);
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
 }
 
 .gb-row {
@@ -557,10 +555,10 @@ body {
 }
 
 .gb-input, .gb-textarea {
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13.5px;
     padding: 8px 10px;
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     background: var(--paper);
     color: var(--ink);
 }
@@ -580,20 +578,20 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12px;
     color: var(--muted);
 }
 
 .gb-submit {
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13.5px;
     font-weight: bold;
     padding: 8px 16px;
     background: var(--blue);
     color: var(--on-blue);
-    border: 2px solid var(--border);
-    box-shadow: 2px 2px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     cursor: pointer;
 }
 
@@ -614,9 +612,9 @@ body {
 .gb-entry {
     padding: 10px 12px;
     background: var(--card);
-    border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--border);
-    font-family: "Courier New", Consolas, monospace;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13.5px;
 }
 
@@ -645,13 +643,13 @@ body {
     background: var(--card);
     color: var(--ink);
     padding: 18px 20px;
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .post-card h2 {
     margin: 0 0 6px 0;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 .post-card a {
@@ -663,8 +661,8 @@ body {
     background: var(--paper);
     color: var(--ink);
     padding: 24px;
-    border: 2px solid var(--border);
-    box-shadow: 5px 5px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     line-height: 1.7;
 }
 
@@ -687,19 +685,19 @@ body {
     justify-content: center;
     width: 88px;
     height: 31px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 10px;
     font-weight: bold;
     text-align: center;
     line-height: 1.1;
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     text-decoration: none;
     user-select: none;
 }
 
 .site-footer {
     text-align: center;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12.5px;
     color: var(--muted);
     margin-top: 26px;
@@ -753,7 +751,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     font-weight: bold;
 }
@@ -784,20 +782,20 @@ body {
 }
 
 .live-field-label {
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12.5px;
     font-weight: bold;
     color: var(--muted);
 }
 
 .live-nick-input {
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     font-weight: bold;
     padding: 4px 8px;
     width: 128px;
     max-width: 100%;
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     background: var(--card);
     color: var(--ink);
 }
@@ -819,7 +817,7 @@ body {
 }
 
 .live-users-empty {
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12.5px;
     color: var(--muted);
 }
@@ -829,13 +827,13 @@ body {
     align-items: center;
     gap: 4px;
     padding: 3px 9px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12.5px;
     font-weight: bold;
     background: var(--card);
     color: var(--ink);
     border: 1.5px solid var(--border);
-    box-shadow: 2px 2px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .live-user-pill.self {
@@ -846,13 +844,13 @@ body {
     display: none;
     margin-top: 10px;
     padding: 7px 12px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     font-weight: bold;
     background: var(--amber-soft);
     color: var(--ink);
-    border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .live-wave-toast.visible {
@@ -882,8 +880,8 @@ body {
     margin-top: 16px;
     padding: 14px 16px;
     background: var(--card);
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .arcade-feature-body {
@@ -901,7 +899,7 @@ body {
 
 .arcade-feature-head h3 {
     margin: 0;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 18px;
     color: var(--ink);
 }
@@ -948,8 +946,8 @@ body {
     max-width: 380px;
     aspect-ratio: 360 / 400;
     background: #eef6ff;
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     touch-action: none;
     cursor: crosshair;
     user-select: none;
@@ -1028,7 +1026,7 @@ body {
 
 .tree-status-msg {
     min-height: 18px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12.5px;
     font-weight: bold;
     color: var(--ink);
@@ -1054,8 +1052,8 @@ body {
     max-width: 280px;
     height: auto;
     aspect-ratio: 280 / 170;
-    border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--border);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     display: block;
     image-rendering: pixelated;
 }
@@ -1066,7 +1064,7 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
 }
 
@@ -1079,7 +1077,7 @@ body {
     max-width: 280px;
     height: 12px;
     background: var(--card);
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     overflow: hidden;
 }
 
@@ -1097,7 +1095,7 @@ body {
 
 .hearth-last-actor {
     min-height: 18px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12px;
     color: var(--muted);
 }
@@ -1113,7 +1111,7 @@ body {
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 10px;
-    font-family: "Courier New", Consolas, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
     font-weight: bold;
 }
@@ -1134,9 +1132,9 @@ body {
     padding: 8px 4px;
     background: var(--card);
     color: var(--ink);
-    border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--border);
-    font-family: "Courier New", Consolas, monospace;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     cursor: pointer;
     transition: transform 0.08s ease, background-color 0.1s ease;
 }
@@ -1148,7 +1146,7 @@ body {
 .bell-key.active-note {
     background: var(--amber-soft);
     transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .bell-note-name {
@@ -1188,4 +1186,21 @@ body {
     .live-presence-controls {
         width: 100%;
     }
+}
+
+/* Clean human-crafted polish (zero brutalist offset shadows) */
+.site-header, .panel, .nav-btn, .item-card, .post-card, .arcade-panel, .game-card, .clicker-card {
+    border-radius: 10px;
+}
+.logo-box, .hud-btn, .hud-select, .btn-link, .gb-input, .gb-textarea, .gb-submit, .top-nav a {
+    border-radius: 6px;
+}
+.logo-box {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+    font-size: 20px !important;
+    letter-spacing: -0.02em;
 }
